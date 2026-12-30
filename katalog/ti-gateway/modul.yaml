@@ -1,0 +1,52 @@
+id: ti-gateway
+titel: Umstieg auf das TI-Gateway
+version: 0.1.0
+beschreibung: Prüft die Voraussetzungen für den Wechsel vom eigenen Konnektor zu einem TI-Gateway-Anbieter.
+profil:
+  - id: einrichtung
+    frage: Einrichtung
+    typ: auswahl
+    optionen:
+      - { wert: praxis, text: Arztpraxis }
+      - { wert: mvz, text: MVZ }
+      - { wert: klinik, text: Klinik }
+      - { wert: apotheke, text: Apotheke }
+      - { wert: andere, text: Andere Einrichtung }
+  - id: standorte
+    frage: Standorte
+    typ: zahl
+  - id: kartenterminals
+    frage: Kartenterminals insgesamt
+    typ: zahl
+  - id: ti_zugang
+    frage: Heutiger TI-Zugang
+    typ: auswahl
+    # Kürzel wie die Geräte im TI Visualizer: kon und gateway
+    optionen:
+      - { wert: kon, text: Konnektor in der Einrichtung }
+      - { wert: kon_gehostet, text: Konnektor im Rechenzentrum }
+      - { wert: gateway, text: TI-Gateway eines anderen Anbieters }
+      - { wert: keiner, text: Noch kein TI-Zugang }
+  - id: pvs_name
+    frage: PVS oder KIS mit Version
+    typ: text
+  - id: pvs_betrieb
+    frage: Betrieb von PVS oder KIS
+    typ: auswahl
+    optionen:
+      - { wert: lokal, text: Lokal }
+      - { wert: cloud, text: Cloud }
+  - id: anwendungen
+    frage: Genutzte TI-Anwendungen
+    typ: mehrfach
+    optionen:
+      - { wert: vsdm, text: Versichertenstammdaten }
+      - { wert: erezept, text: E-Rezept }
+      - { wert: eau, text: eAU }
+      - { wert: epa, text: ePA }
+      - { wert: kim, text: KIM }
+bereiche:
+  - { id: technik, titel: Technik und Infrastruktur, kurz: Technik }
+  - { id: sicherheit, titel: Sicherheit und Identitäten, kurz: Sicherheit }
+  - { id: prozesse, titel: Prozesse und Fachbereich, kurz: Prozesse }
+  - { id: organisation, titel: Organisation und Compliance, kurz: Organisation }

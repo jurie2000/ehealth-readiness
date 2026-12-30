@@ -1,0 +1,192 @@
+# Vorläufe sind Schätzwerte und werden aus Projekten nachgeschärft.
+- id: S1
+  frage: "Haben alle Standorte eine gültige, freigeschaltete SMC-B der Generation 2.1?"
+  hilfe: "Kartengeneration und Ablaufdatum zeigt das Portal des Kartenanbieters."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: rot, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "SMC-B G2.1 beim Kartenanbieter bestellen und nach Erhalt freischalten"
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - { typ: afo, id: A_23243, dokument: gemF_TI-Gateway, version: 1.8.0 }
+  geprueft_am: 2026-12-30
+
+- id: S2
+  frage: "Sind alle SMC-B noch mindestens sechs Monate nach dem Go-Live gültig?"
+  hilfe: "Ist das Zertifikat ungültig, sperrt das Gateway den Zugang zu den Diensten. Die sechs Monate sind ein Erfahrungswert."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Folgekarten bestellen und das Ablaufdatum im Kalender führen"
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: afo,
+        id: TIP1-A_5390-01,
+        dokument: gemF_TI-Gateway,
+        version: 1.8.0,
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-30
+
+- id: S3
+  frage: "Hat jede signierende Person einen gültigen HBA der Generation 2.1 mit bekannter PIN?"
+  hilfe: "Bitte keine PIN eintragen. Es zählt nur, ob sie bekannt ist."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Einzelne fehlen"
+    nein: "Nein, kein gültiger HBA"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Fehlende HBA über Kammer oder Kartenanbieter beantragen"
+    verantwortlich: kunde
+    vorlauf_tage: 42
+  quellen:
+    - {
+        typ: web,
+        titel: "gematik, Umstellung von RSA auf ECC",
+        url: "https://www.gematik.de/telematikinfrastruktur/rsa2ecc-migration",
+      }
+    - {
+        typ: web,
+        titel: "Leitfaden der gematik, S. 6",
+        url: "https://www.gematik.de/media/gematik/Medien/Telematikinfrastruktur/Dokumente/gematik_TI-Gateway_Leitfaden_zur_Implementierung.pdf",
+      }
+  geprueft_am: 2026-12-30
+
+- id: S4
+  frage: "Ist dokumentiert, welche SMC-B zu welchem Standort und Mandanten gehört?"
+  hilfe: "Eine Liste mit Mandant, Karte, Arbeitsplatz und Terminal genügt."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Zuordnung von Mandant, Karte, Arbeitsplatz und Terminal festhalten"
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemILF_PS,
+        version: 2.29.0,
+        kapitel: "3.1.2",
+        titel: "gemILF_PS, Kapitel 3.1.2",
+      }
+  geprueft_am: 2026-12-30
+
+- id: S5
+  frage: "Ist die virtuelle Institutionskarte (HSM-B) beantragt, falls ihr sie nutzen wollt?"
+  hilfe: "Die HSM-B ersetzt die gesteckte SMC-B. Der Aktivierungscode kommt per Post."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Ja, beantragt"
+    teilweise: "Gewünscht, nicht beantragt"
+    nein: "Wir nutzen keine HSM-B"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gruen }
+  massnahme:
+    text: "HSM-B beim SMC-B-Anbieter beantragen und Postlaufzeit einplanen"
+    verantwortlich: kunde
+    vorlauf_tage: 28
+  quellen:
+    - {
+        typ: afo,
+        id: A_27615-02,
+        dokument: gemF_Personalisierung_HSM-B,
+        version: 1.7.1,
+      }
+  geprueft_am: 2026-12-30
+
+- id: S6
+  frage: "Liegen am Umstellungstag alle Zugänge bereit?"
+  hilfe: "Gemeint sind Arbeitsplatz, PVS, Kartenterminal, alter Konnektor, SMC-B-PIN und KIM. Bitte keine Zugangsdaten eintragen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Ein anderer Zugang fehlt"
+    nein: "Terminal-Zugang oder SMC-B-PIN fehlt"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Zugänge zusammentragen und vor dem Termin testen"
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "Leitfaden der gematik, S. 9",
+        url: "https://www.gematik.de/media/gematik/Medien/Telematikinfrastruktur/Dokumente/gematik_TI-Gateway_Leitfaden_zur_Implementierung.pdf",
+      }
+  geprueft_am: 2026-12-30
+
+- id: S7
+  frage: "Ist eine Person mit zweitem Faktor für das Nutzerportal benannt?"
+  hilfe: "Das Portal des Gateway-Anbieters verlangt eine Anmeldung mit zwei Faktoren."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Benannt, zweiter Faktor fehlt"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Person und Vertretung benennen und den zweiten Faktor einrichten"
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - { typ: afo, id: A_23242, dokument: gemF_TI-Gateway, version: 1.8.0 }
+  geprueft_am: 2026-12-30
+
+- id: S8
+  frage: "Ist geregelt, welcher Dienstleister die Konnektor-Instanz verwaltet und wie sein Zugriff endet?"
+  hilfe: "Die Einrichtung kann den Zugriff im Portal freigeben und wieder entziehen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Zugriff im Portal freigeben und den Entzug vertraglich regeln"
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - { typ: afo, id: A_23370-01, dokument: gemF_TI-Gateway, version: 1.8.0 }
+    - { typ: afo, id: A_23371, dokument: gemF_TI-Gateway, version: 1.8.0 }
+  geprueft_am: 2026-12-30
+
+- id: S9
+  frage: "Sind die Anforderungen der KBV-Richtlinie an die TI-Komponenten umgesetzt?"
+  hilfe: "Anlage 5 der Richtlinie, besonders Nr. 6 zum TI-Gateway und Nr. 7 zur Anmeldung der Clients."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  sichtbar_wenn: { profil: einrichtung, ist: [praxis, mvz] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Anlage 5 der KBV-Richtlinie abarbeiten"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie, Anlage 5",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+  geprueft_am: 2026-12-30

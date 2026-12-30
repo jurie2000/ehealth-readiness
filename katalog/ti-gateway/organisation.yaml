@@ -1,0 +1,176 @@
+# Vorläufe sind Schätzwerte und werden aus Projekten nachgeschärft.
+- id: O1
+  frage: "Sind eine entscheidende Person und eine interne Ansprechperson benannt?"
+  hilfe: "Beide Rollen kann dieselbe Person haben."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Ja, aber ohne Vertretung"
+    nein: "Nein, niemand entscheidet"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Entscheidende Person, Ansprechperson und Vertretung festlegen"
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "Leitfaden der gematik, S. 7",
+        url: "https://www.gematik.de/media/gematik/Medien/Telematikinfrastruktur/Dokumente/gematik_TI-Gateway_Leitfaden_zur_Implementierung.pdf",
+      }
+  geprueft_am: 2026-12-30
+
+- id: O2
+  frage: "Kennt der lokale IT-Dienstleister Termin, Umfang und technische Anforderungen?"
+  hilfe: "Er richtet meist Netz, Kartenterminals und PVS ein."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Auftaktgespräch mit Gateway-Anbieter und IT-Dienstleister führen"
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "Leitfaden der gematik, S. 7",
+        url: "https://www.gematik.de/media/gematik/Medien/Telematikinfrastruktur/Dokumente/gematik_TI-Gateway_Leitfaden_zur_Implementierung.pdf",
+      }
+  geprueft_am: 2026-12-30
+
+- id: O3
+  frage: "Hat der gewählte Anbieter eine gültige gematik-Zulassung für das TI-Gateway?"
+  hilfe: "Die zugelassenen Anbieter stehen im Fachportal der gematik."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Noch kein Anbieter gewählt"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Zulassung prüfen und zwei Angebote vergleichen"
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "gematik, Zulassungsübersicht",
+        url: "https://fachportal.gematik.de/zulassung/zulassungs-und-bestaetigungsuebersichten/produkte-dienste-und-anbieter",
+      }
+    - {
+        typ: kapitel,
+        dokument: gemF_TI-Gateway,
+        version: 1.8.0,
+        kapitel: "3",
+        titel: "gemF_TI-Gateway, Kapitel 3",
+      }
+  geprueft_am: 2026-12-30
+
+- id: O4
+  frage: "Ist der Vertrag mit dem Gateway-Anbieter geschlossen?"
+  hilfe: "Ohne Vertrag gibt es keine Konnektor-Instanz. Zusatzdienste brauchen einen Vertrag zur Auftragsverarbeitung."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Ja, Auftragsverarbeitung ist offen"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Vertrag und Auftragsverarbeitung prüfen und unterschreiben"
+    verantwortlich: kunde
+    vorlauf_tage: 28
+  quellen:
+    - { typ: afo, id: A_23363-01, dokument: gemF_TI-Gateway, version: 1.8.0 }
+    - { typ: afo, id: A_23472, dokument: gemF_TI-Gateway, version: 1.8.0 }
+  geprueft_am: 2026-12-30
+
+- id: O5
+  frage: "Sind Laufzeiten und Kündigungsfristen der alten Verträge bekannt?"
+  hilfe: "Gemeint sind Verträge für Konnektor, VPN-Zugang und KIM."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  sichtbar_wenn: { profil: ti_zugang, ist: [kon, kon_gehostet, gateway] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Alte Verträge sichten und doppelte Kosten beziffern"
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "Leitfaden der gematik, S. 7",
+        url: "https://www.gematik.de/media/gematik/Medien/Telematikinfrastruktur/Dokumente/gematik_TI-Gateway_Leitfaden_zur_Implementierung.pdf",
+      }
+  geprueft_am: 2026-12-30
+
+- id: O6
+  frage: "Ist die Finanzierung geklärt, einschließlich TI-Pauschale?"
+  hilfe: "Das Angebot mit der geltenden Finanzierungsvereinbarung vergleichen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Angebot mit der Finanzierungsvereinbarung abgleichen"
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "Leitfaden der gematik, S. 8",
+        url: "https://www.gematik.de/media/gematik/Medien/Telematikinfrastruktur/Dokumente/gematik_TI-Gateway_Leitfaden_zur_Implementierung.pdf",
+      }
+  geprueft_am: 2026-12-30
+
+- id: O7
+  frage: "Hat das PVS ein gültiges KOB-Zertifikat?"
+  hilfe: "Ohne Zertifikat oder Übergangsregel ist die Abrechnung ausgeschlossen. Dann steht zuerst ein PVS-Wechsel an."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Eine Übergangsregel läuft"
+  sichtbar_wenn: { profil: einrichtung, ist: [praxis, mvz] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Status beim Hersteller erfragen und bei Bedarf den PVS-Wechsel planen"
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 90
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zur ePA",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte",
+      }
+  geprueft_am: 2026-12-30
+
+- id: O8
+  frage: "Ist geregelt, wer den alten Konnektor abmeldet, sichert und entsorgt?"
+  hilfe: "Das Gerät enthält Schlüssel und Protokolle."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  sichtbar_wenn: { profil: ti_zugang, ist: [kon] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Rückbau beim bisherigen Anbieter beauftragen"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "Leitfaden der gematik, S. 11",
+        url: "https://www.gematik.de/media/gematik/Medien/Telematikinfrastruktur/Dokumente/gematik_TI-Gateway_Leitfaden_zur_Implementierung.pdf",
+      }
+  geprueft_am: 2026-12-30

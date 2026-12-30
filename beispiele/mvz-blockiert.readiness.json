@@ -1,0 +1,59 @@
+{
+  "format": "ehealth-readiness",
+  "schemaVersion": 1,
+  "id": "6f0c1f0e-6f3c-4a51-9a51-0d2f0b6c1a02",
+  "modul": "ti-gateway",
+  "katalogVersion": "0.1.0",
+  "geaendertAm": "2026-12-30T16:00:00.000Z",
+  "kunde": "MVZ Beispiel",
+  "termine": {
+    "projektstart": "2027-01-18",
+    "go_live": "2027-04-15"
+  },
+  "profil": {
+    "einrichtung": "mvz",
+    "standorte": "2",
+    "kartenterminals": "7",
+    "ti_zugang": "kon",
+    "pvs_betrieb": "lokal",
+    "anwendungen": ["vsdm", "erezept", "eau", "epa", "kim"]
+  },
+  "antworten": {
+    "T1": "ja",
+    "T2": "ja",
+    "T3": "teilweise",
+    "T4": "ja",
+    "T5": "ja",
+    "T6": "ja",
+    "T7": "ja",
+    "T8": "ja",
+    "T9": "ja",
+    "T10": "nein",
+    "T11": "ja",
+    "S1": "teilweise",
+    "S2": "ja",
+    "S3": "ja",
+    "S4": "nein",
+    "S5": "nein",
+    "S6": "ja",
+    "S7": "ja",
+    "S8": "ja",
+    "S9": "ja",
+    "F1": "weiss_nicht",
+    "F2": "ja",
+    "F3": "ja",
+    "F4": "ja",
+    "F5": "nein",
+    "O1": "ja",
+    "O2": "ja",
+    "O3": "ja",
+    "O4": "ja",
+    "O5": "ja",
+    "O6": "ja",
+    "O7": "ja",
+    "O8": "ja"
+  },
+  "notizen": {
+    "S1": "Am zweiten Standort steckt noch eine alte Karte."
+  }
+}

@@ -1,0 +1,99 @@
+# Vorläufe sind Schätzwerte und werden aus Projekten nachgeschärft.
+- id: F1
+  frage: "Gibt es Testfälle für alle Abläufe, die am ersten Tag funktionieren müssen?"
+  hilfe: "Zum Beispiel Karte einlesen, E-Rezept, eAU, ePA und KIM."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Ja, aber die Abnahme ist offen"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Testliste für den ersten Tag erstellen und die Abnahme zuordnen"
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "Leitfaden der gematik, S. 10",
+        url: "https://www.gematik.de/media/gematik/Medien/Telematikinfrastruktur/Dokumente/gematik_TI-Gateway_Leitfaden_zur_Implementierung.pdf",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-30
+
+- id: F2
+  frage: "Ist ein Termin mit wenig Patientenbetrieb eingeplant?"
+  hilfe: "Je Installation sind ein bis zwei Stunden üblich. Ein Arbeitsplatz fällt so lange aus."
+  antworten: [ja, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Termin mit Zeitpuffer festlegen"
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "Leitfaden der gematik, S. 9",
+        url: "https://www.gematik.de/media/gematik/Medien/Telematikinfrastruktur/Dokumente/gematik_TI-Gateway_Leitfaden_zur_Implementierung.pdf",
+      }
+  geprueft_am: 2026-12-30
+
+- id: F3
+  frage: "Gibt es ein Rückfallkonzept mit Abbruchkriterium und Ersatzverfahren?"
+  hilfe: "Wer entscheidet am Umstellungstag, wann abgebrochen wird, und wie geht es dann weiter?"
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Ja, aber nicht geübt"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Rückfallkonzept festlegen und den alten Zugang bis zur Abnahme behalten, falls er noch zulässig ist"
+    verantwortlich: consultant
+    vorlauf_tage: 14
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-30
+
+- id: F4
+  frage: "Bleibt die KIM-Adresse gleich, oder ist der Umzug geplant?"
+  hilfe: "Beim Anbieterwechsel muss die alte Adresse abgemeldet werden."
+  antworten: [ja, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Ja, gleich oder Umzug geplant"
+    nein: "Neue Adresse, Umzug offen"
+  sichtbar_wenn: { profil: anwendungen, ist: [kim] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Alten KIM-Anbieter mit der Abmeldung beauftragen und Partner informieren"
+    verantwortlich: kunde
+    vorlauf_tage: 28
+  quellen:
+    - {
+        typ: web,
+        titel: "Leitfaden der gematik, S. 7 und 10",
+        url: "https://www.gematik.de/media/gematik/Medien/Telematikinfrastruktur/Dokumente/gematik_TI-Gateway_Leitfaden_zur_Implementierung.pdf",
+      }
+  geprueft_am: 2026-12-30
+
+- id: F5
+  frage: "Weiß das Team, was sich am Umstellungstag ändert und wen es bei Störungen anruft?"
+  hilfe: "Eine Seite mit Ablauf und Rufnummern reicht."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Kurzinfo mit Ablauf und Rufnummern verteilen"
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-30

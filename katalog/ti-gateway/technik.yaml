@@ -1,0 +1,273 @@
+# Vorläufe sind Schätzwerte und werden aus Projekten nachgeschärft.
+- id: T1
+  frage: "Läuft der heutige Konnektor mit einer zugelassenen PTV6-Version?"
+  hilfe: "Die Firmwareversion steht in der Oberfläche des Konnektors, die Zulassung im Fachportal der gematik."
+  antworten: [ja, nein, weiss_nicht]
+  sichtbar_wenn: { profil: ti_zugang, ist: [kon, kon_gehostet] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Firmware des Konnektors aktualisieren oder den Umstieg vorziehen, weil der TI-Zugang wegfallen kann"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "Maßnahmen seit 01.12.2026",
+        url: "https://www.cokom-one.de/blog/konnektor-firmware-update-so-pruefen-praxen-die-zulassung",
+      }
+    - {
+        typ: web,
+        titel: "Zulassungen der gematik",
+        url: "https://fachportal.gematik.de/hersteller-anbieter/komponenten-dienste/konnektor",
+      }
+  geprueft_am: 2026-12-30
+
+- id: T2
+  frage: "Hat jeder Standort einen stabilen Internetanschluss mit mindestens einer öffentlichen IPv4-Adresse?"
+  hilfe: "Der Internetanbieter kann das bestätigen. Der Gateway-Anbieter nennt, ob er die Adresse braucht."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Ja, aber mit häufigen Ausfällen"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Internetanschluss anpassen oder mit dem Gateway-Anbieter eine Alternative klären"
+    verantwortlich: kunde
+    vorlauf_tage: 56
+  quellen:
+    - {
+        typ: web,
+        titel: "Leitfaden der gematik, S. 6",
+        url: "https://www.gematik.de/media/gematik/Medien/Telematikinfrastruktur/Dokumente/gematik_TI-Gateway_Leitfaden_zur_Implementierung.pdf",
+      }
+  geprueft_am: 2026-12-30
+
+- id: T3
+  frage: "Ist die Firewall für die VPN-Verbindung zum Gateway-Anbieter freigegeben?"
+  hilfe: "Je nach Anbieter läuft das VPN über IPsec, TLS oder WireGuard. Die Portliste kommt vom Anbieter."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Ja, freigegeben und getestet"
+    teilweise: "Beantragt oder nicht getestet"
+    nein: "Nein, nicht möglich"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Portliste beim Anbieter anfordern, Firewall freischalten und Verbindung testen"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - { typ: afo, id: A_23379-01, dokument: gemF_TI-Gateway, version: 1.8.0 }
+  geprueft_am: 2026-12-30
+
+- id: T4
+  frage: "Sind Routing und DNS für die TI geklärt, und ist das Netz 100.102.0.0/15 frei?"
+  hilfe: "Das eigene Netz darf diesen Adressbereich nicht verwenden. Namen unter telematik brauchen eine DNS-Weiterleitung."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Zuständigkeit ist offen"
+    nein: "Nein, der Bereich ist belegt"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Routen und DNS-Weiterleitung planen und Adresskonflikte auflösen"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemILF_PS,
+        version: 2.29.0,
+        kapitel: "3.2.3",
+        titel: "gemILF_PS, Kapitel 3.2.3",
+      }
+  geprueft_am: 2026-12-30
+
+- id: T5
+  frage: "Gibt es einen aktuellen Netzplan je Standort?"
+  hilfe: "Der Plan zeigt Router, Firewall, Server, Arbeitsplätze und Kartenterminals."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Nicht für alle Standorte"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Netzplan je Standort erstellen"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie, Anlage 1 Nr. 12",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+  geprueft_am: 2026-12-30
+
+- id: T6
+  frage: "Ist die eingesetzte PVS- oder KIS-Version für das TI-Gateway bestätigt?"
+  hilfe: "Am besten schriftlich vom Hersteller und mit Versionsnummer."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Erst nach einem Update"
+    nein: "Nein, kein Update in Sicht"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Schriftliche Bestätigung einholen und Update planen"
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 42
+  quellen:
+    - { typ: afo, id: A_24697, dokument: gemF_TI-Gateway, version: 1.8.0 }
+  geprueft_am: 2026-12-30
+
+- id: T7
+  frage: "Kann das PVS oder KIS das Serverzertifikat der neuen Konnektor-Instanz importieren und prüfen?"
+  hilfe: "Jede Instanz hat ein eigenes Zertifikat. Ohne den Import kommt keine sichere Verbindung zustande."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Vorgesehen, nicht getestet"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Zertifikatsimport mit dem Hersteller klären und vor dem Termin testen"
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 14
+  quellen:
+    - { typ: afo, id: A_24314, dokument: gemILF_PS, version: 2.29.0 }
+    - {
+        typ: kapitel,
+        dokument: gemILF_PS,
+        version: 2.29.0,
+        kapitel: "4.1.1.7",
+        titel: "gemILF_PS, Kapitel 4.1.1.7",
+      }
+  geprueft_am: 2026-12-30
+
+- id: T8
+  frage: "Sind alle weiteren Systeme mit Konnektorzugriff erfasst und kompatibel?"
+  hilfe: "Zum Beispiel KIM-Clientmodul, Laborsoftware oder Archivsystem."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Liste ist unvollständig"
+    nein: "Nein, ein System ist inkompatibel"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Systeme erfassen und ihre Kompatibilität vom Gateway-Anbieter prüfen lassen"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - { typ: afo, id: A_24697, dokument: gemF_TI-Gateway, version: 1.8.0 }
+  geprueft_am: 2026-12-30
+
+- id: T9
+  frage: "Sind alle Kartenterminals zugelassen, aktuell und für das neue Pairing erreichbar?"
+  hilfe: "Jedes Gerät wird am Umstellungstag neu mit dem Konnektor verbunden."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Firmware ist veraltet"
+    nein: "Nein, ein Gerät ist nicht zugelassen"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Firmware aktualisieren, nicht zugelassene Geräte ersetzen und das Pairing einplanen"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemF_TI-Gateway,
+        version: 1.8.0,
+        kapitel: "4.4",
+        titel: "gemF_TI-Gateway, Kapitel 4.4",
+      }
+  geprueft_am: 2026-12-30
+
+- id: T10
+  frage: "Steckt in jedem Kartenterminal eine Gerätekarte (gSMC-KT) der Generation 2.1?"
+  hilfe: "Ältere RSA-Karten sind laut gematik ab 01.04.2027 unzulässig. Eine andere Stelle derselben Seite nennt den 31.12.2026."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - {
+        antwort: teilweise,
+        status: rot,
+        tor: go_live,
+        wenn: { termin: go_live, ab: 2027-04-01 },
+      }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - {
+        antwort: nein,
+        status: rot,
+        tor: go_live,
+        wenn: { termin: go_live, ab: 2027-04-01 },
+      }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Gerätekarten bestellen und den Tausch mit dem Pairing verbinden"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 28
+  quellen:
+    - {
+        typ: web,
+        titel: "gematik, Umstellung von RSA auf ECC",
+        url: "https://www.gematik.de/telematikinfrastruktur/rsa2ecc-migration",
+      }
+  geprueft_am: 2026-12-30
+
+- id: T11
+  frage: "Erreicht jeder Standort mit Kartenterminals das Gateway über das Netz der Einrichtung?"
+  hilfe: "Kartenterminals dürfen nur aus dem Netz der eigenen Einrichtung auf das Gateway zugreifen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Geplant, noch nicht eingerichtet"
+    nein: "Nein, ein Standort hat keinen Weg"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "VPN je Standort oder Standortvernetzung einrichten"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 28
+  quellen:
+    - { typ: afo, id: A_23394-02, dokument: gemF_TI-Gateway, version: 1.8.0 }
+  geprueft_am: 2026-12-30
+
+- id: T12
+  frage: "Unterstützt der Gateway-Anbieter die direkte Anbindung eures Cloud-PVS?"
+  hilfe: "Diese Funktion ist für Anbieter freiwillig. Das PVS muss außerdem die Vorgaben von § 393 SGB V erfüllen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Anderer Weg ist vereinbart"
+  sichtbar_wenn: { profil: pvs_betrieb, ist: [cloud] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Anbieter wählen, der die Anbindung von Cloud-PVS umsetzt"
+    verantwortlich: kunde
+    vorlauf_tage: 28
+  quellen:
+    - { typ: afo, id: A_28377, dokument: gemF_TI-Gateway, version: 1.8.0 }
+    - { typ: afo, id: A_26438, dokument: gemF_TI-Gateway, version: 1.8.0 }
+  geprueft_am: 2026-12-30
