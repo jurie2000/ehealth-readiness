@@ -1,0 +1,242 @@
+# Vorläufe sind Schätzwerte und werden aus Projekten nachgeschärft.
+- id: T1
+  frage: "Hat der PVS-Hersteller VSDM 2.0, PoPP und den Zero-Trust-Zugang freigegeben?"
+  hilfe: "Alle drei Funktionen stecken im PVS. Der Termin muss vor dem Go-Live liegen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Ja, für die eingesetzte Version"
+    teilweise: "Noch nicht, aber mit festem Termin"
+    nein: "Nein, kein Termin bekannt"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Verbindlichen Termin für die Freigabe beim Hersteller einholen"
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 90
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemSpec_VSDM_2,
+        version: 1.5.0,
+        kapitel: "2.1.7",
+        titel: "gemSpec_VSDM_2, Kapitel 2.1.7",
+      }
+    - { typ: afo, id: A_26984, dokument: gemSpec_VSDM_2, version: 1.5.0 }
+  geprueft_am: 2026-12-30
+
+- id: T2
+  frage: "Lässt sich die freigegebene PVS-Version auf allen Arbeitsplätzen installieren?"
+  hilfe: "Der PoPP-Teil kommt als Update des PVS auf die Rechner der Einrichtung."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  sichtbar_wenn: { profil: pvs_betrieb, ist: [lokal] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Betroffene Arbeitsplätze erfassen und das Update einplanen"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 28
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemKPT_PoPP,
+        version: 1.0.0,
+        kapitel: "4.4.1",
+        titel: "gemKPT_PoPP, Kapitel 4.4.1",
+      }
+  geprueft_am: 2026-12-30
+
+- id: T3
+  frage: "Läuft auf dem Konnektor eine PTV6-Version, die PoPP unterstützt?"
+  hilfe: "Die Version steht in der Oberfläche des Konnektors. Wer Karten nur mit USB-Lesern einliest, braucht die neue Kartenfunktion nicht. Für die erste Erprobung setzt die gematik PTV6 trotzdem voraus."
+  antworten: [ja, nein, weiss_nicht]
+  sichtbar_wenn: { profil: ti_zugang, ist: [kon, kon_gehostet] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - {
+        antwort: nein,
+        status: rot,
+        tor: go_live,
+        wenn: { profil: leser, ist: [ehkt] },
+      }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "PTV6-Update mit PoPP-Funktion einspielen lassen"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - { typ: afo, id: A_25822-02, dokument: gemSpec_Kon, version: 5.28.0 }
+    - {
+        typ: kapitel,
+        dokument: gemSpec_VSDM_2,
+        version: 1.5.0,
+        kapitel: "6.10.3",
+        titel: "gemSpec_VSDM_2, Kapitel 6.10.3",
+      }
+  geprueft_am: 2026-12-30
+
+- id: T4
+  frage: "Unterstützt das TI-Gateway bereits PoPP?"
+  hilfe: "Der Anbieter muss den Highspeed-Konnektor dafür aktualisiert haben."
+  antworten: [ja, nein, weiss_nicht]
+  sichtbar_wenn: { profil: ti_zugang, ist: [gateway] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - {
+        antwort: nein,
+        status: rot,
+        tor: go_live,
+        wenn: { profil: leser, ist: [ehkt] },
+      }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Termin für die PoPP-Unterstützung beim Gateway-Anbieter erfragen"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 28
+  quellen:
+    - { typ: afo, id: A_25822-02, dokument: gemSpec_Kon, version: 5.28.0 }
+    - {
+        typ: web,
+        titel: "Roadmap der gematik, Q2 2026",
+        url: "https://fachportal.gematik.de/fileadmin/Fachportal/Roadmap/Q2-2026/OneRoadmap_26Q2_FP.pdf",
+      }
+  geprueft_am: 2026-12-30
+
+- id: T5
+  frage: "Ist ein TI-Zugang beauftragt?"
+  hilfe: "PoPP braucht die SMC-B, und die ist derzeit nur über einen Konnektor oder ein TI-Gateway erreichbar."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Angebot liegt vor"
+  sichtbar_wenn: { profil: ti_zugang, ist: [keiner] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "TI-Gateway auswählen und beauftragen"
+    verantwortlich: kunde
+    vorlauf_tage: 60
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemKPT_PoPP,
+        version: 1.0.0,
+        kapitel: "4.6",
+        titel: "gemKPT_PoPP, Kapitel 4.6",
+      }
+  geprueft_am: 2026-12-30
+
+- id: T6
+  frage: "Darf das PVS den PoPP-Service und die Dienste der Krankenkassen über das Internet erreichen?"
+  hilfe: "Die Dienste liegen im offenen Internet, nicht im TI-Netz. PoPP nutzt eine WebSocket-Verbindung, die manche Firewall oder mancher Proxy trennt."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Ja, aber nicht getestet"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Adressen beim PVS-Hersteller anfordern, Firewall freischalten und Verbindung testen"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemSpec_PoPP_Service,
+        version: 1.1.0,
+        kapitel: "6.4",
+        titel: "gemSpec_PoPP_Service, Kapitel 6.4",
+      }
+    - {
+        typ: kapitel,
+        dokument: gemSpec_VSDM_2,
+        version: 1.5.0,
+        kapitel: "3",
+        titel: "gemSpec_VSDM_2, Kapitel 3",
+      }
+  geprueft_am: 2026-12-30
+
+- id: T7
+  frage: "Haben alle Plätze, an denen Karten eingelesen werden, eine stabile Internetverbindung?"
+  hilfe: "PoPP entsteht nur online. Eine offline gelesene Karte ergibt keinen Nachweis."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Verbindung an den Leseplätzen messen und Lücken schließen"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 28
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemSpec_PoPP_Service,
+        version: 1.1.0,
+        kapitel: "2.3.2.1",
+        titel: "gemSpec_PoPP_Service, Kapitel 2.3.2.1",
+      }
+  geprueft_am: 2026-12-30
+
+- id: T8
+  frage: "Sind die USB-Kartenleser CCID-konform oder vom BSI gelistet?"
+  hilfe: "Die gematik empfiehlt CCID 1.1 ohne Zusatztreiber. Für HBA und SMC-B bleibt ein eHealth-Kartenterminal nötig."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  sichtbar_wenn: { profil: leser, ist: [usb] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Passende Kartenleser beschaffen und mit dem PVS testen"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "PoPP im Fachportal der gematik",
+        url: "https://fachportal.gematik.de/telematikinfrastruktur/komponenten-dienste/popp",
+      }
+    - {
+        typ: kapitel,
+        dokument: gemKPT_PoPP,
+        version: 1.0.0,
+        kapitel: "7.1.4",
+        titel: "gemKPT_PoPP, Kapitel 7.1.4",
+      }
+  geprueft_am: 2026-12-30
+
+- id: T9
+  frage: "Laufen alle PVS-Rechner mit einem Betriebssystem, das der PVS-Hersteller für TI 2.0 unterstützt?"
+  hilfe: "Der Zero-Trust-Zugang meldet Betriebssystem und Version. Ob ein TPM-Chip im Rechner nötig ist, sagt der Hersteller."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  sichtbar_wenn: { profil: pvs_betrieb, ist: [lokal] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Systemanforderungen beim Hersteller anfordern und alte Rechner ersetzen"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 28
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemSpec_ZETA,
+        version: 1.3.2,
+        kapitel: "5.9.3.1",
+        titel: "gemSpec_ZETA, Kapitel 5.9.3.1",
+      }
+    - {
+        typ: kapitel,
+        dokument: gemSpec_ZETA,
+        version: 1.3.2,
+        kapitel: "5.9.3.2",
+        titel: "gemSpec_ZETA, Kapitel 5.9.3.2",
+      }
+  geprueft_am: 2026-12-30

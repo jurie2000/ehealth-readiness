@@ -1,0 +1,132 @@
+# Vorläufe sind Schätzwerte und werden aus Projekten nachgeschärft.
+- id: S1
+  frage: "Hat jeder Standort eine gültige, freigeschaltete SMC-B oder HSM-B?"
+  hilfe: "Mit ihr meldet sich die Einrichtung beim PoPP-Service und bei den Krankenkassen an."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: rot, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Fehlende Karten beim Kartenanbieter bestellen und nach Erhalt freischalten"
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - { typ: afo, id: A_26984, dokument: gemSpec_VSDM_2, version: 1.5.0 }
+    - {
+        typ: kapitel,
+        dokument: gemSpec_VSDM_2,
+        version: 1.5.0,
+        kapitel: "2.2.2",
+        titel: "gemSpec_VSDM_2, Kapitel 2.2.2",
+      }
+  geprueft_am: 2026-12-30
+
+- id: S2
+  frage: "Sind alle SMC-B noch mindestens sechs Monate nach dem Go-Live gültig?"
+  hilfe: "Läuft die Karte ab, fällt der Abruf der Versichertendaten aus. Die sechs Monate sind ein Erfahrungswert."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Folgekarten bestellen und das Ablaufdatum im Kalender führen"
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemILF_PS,
+        version: 2.29.0,
+        kapitel: "7.3",
+        titel: "gemILF_PS, Kapitel 7.3",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-30
+
+- id: S3
+  frage: "Ist geregelt, wer die SMC-B nach einem Neustart freischaltet?"
+  hilfe: "Die Anmeldung braucht eine freigeschaltete Karte. Bei einer HSM-B übernimmt das der Gateway-Anbieter, dann „Ja“ wählen."
+  antworten: [ja, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Zuständige Person und Vertretung festlegen und den Ablauf üben"
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemKPT_PoPP,
+        version: 1.0.0,
+        kapitel: "7.1.1",
+        titel: "gemKPT_PoPP, Kapitel 7.1.1",
+      }
+  geprueft_am: 2026-12-30
+
+- id: S4
+  frage: "Ist die eingesetzte PVS-Version für den Zero-Trust-Zugang bei der gematik registriert?"
+  hilfe: "Der Hersteller registriert Produkt und Version. Andere Versionen erhalten keinen Zugriff."
+  antworten: [ja, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Registrierung schriftlich bestätigen lassen"
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemPolicy_ZETA_PoPP,
+        version: 1.0.0,
+        kapitel: "1.1.2",
+        titel: "gemPolicy_ZETA_PoPP, Kapitel 1.1.2",
+      }
+    - { typ: afo, id: A_25337, dokument: gemSpec_ZETA, version: 1.3.2 }
+  geprueft_am: 2026-12-30
+
+- id: S5
+  frage: "Ist geklärt, wer die Installationen des PVS bei den Diensten registriert?"
+  hilfe: "Jede Installation meldet sich einmal je Dienst an. Fragt den Hersteller, ob das automatisch passiert und was bei einem Rechnertausch gilt."
+  antworten: [ja, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Ablauf der Registrierung beim PVS-Hersteller erfragen und festhalten"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - { typ: afo, id: A_28465, dokument: gemSpec_ZETA, version: 1.3.2 }
+    - {
+        typ: kapitel,
+        dokument: gemSpec_ZETA,
+        version: 1.3.2,
+        kapitel: "5.12.2.4",
+        titel: "gemSpec_ZETA, Kapitel 5.12.2.4",
+      }
+  geprueft_am: 2026-12-30
+
+- id: S6
+  frage: "Werden Betriebssysteme, PVS und Treiber der Kartenleser regelmäßig aktualisiert?"
+  hilfe: "Gerade einfache Kartenleser hängen direkt am Praxisrechner."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Feste Zuständigkeit und Rhythmus für Updates vereinbaren"
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "PoPP im Fachportal der gematik",
+        url: "https://fachportal.gematik.de/telematikinfrastruktur/komponenten-dienste/popp",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-30

@@ -23,7 +23,7 @@ beforeEach(async () => {
 it("bleibt nach einer Antwort bei der Frage und zeigt die Folge", async () => {
   const user = userEvent.setup();
   render(<App />);
-  await user.click(knopf("Prüfung beginnen"));
+  await user.click(knopf(/Prüfung beginnen.*TI-Gateway/));
   await user.type(screen.getByLabelText("Kunde"), "Praxis Test");
   await user.selectOptions(
     screen.getByLabelText("Heutiger TI-Zugang"),

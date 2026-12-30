@@ -23,7 +23,9 @@ const schritt = (page: Page, name: string) =>
     .getByRole("button", { name });
 
 test("vom Profil bis zum Report", async ({ page }) => {
-  await page.getByRole("button", { name: "Prüfung beginnen" }).click();
+  await page
+    .getByRole("button", { name: /Prüfung beginnen.*TI-Gateway/ })
+    .click();
   await page.getByLabel("Kunde").fill("Praxis Test");
   await page.getByLabel("Einrichtung").selectOption("praxis");
   await page.getByLabel("Heutiger TI-Zugang").selectOption("kon");

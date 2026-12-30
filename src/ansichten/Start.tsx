@@ -46,6 +46,7 @@ export function Start() {
               </div>
               <button
                 className="knopf knopf--haupt"
+                aria-label={`Prüfung beginnen: ${m.titel}`}
                 onClick={() => {
                   neu(m.id);
                 }}

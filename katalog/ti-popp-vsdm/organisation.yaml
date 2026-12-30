@@ -1,0 +1,114 @@
+# Vorläufe sind Schätzwerte und werden aus Projekten nachgeschärft.
+- id: O1
+  frage: "Sind eine entscheidende Person und eine interne Ansprechperson benannt?"
+  hilfe: "Beide Rollen kann dieselbe Person haben."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Ja, aber ohne Vertretung"
+    nein: "Nein, niemand entscheidet"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Entscheidende Person, Ansprechperson und Vertretung festlegen"
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-30
+
+- id: O2
+  frage: "Bieten die wichtigsten Krankenkassen der Patienten VSDM 2.0 schon an?"
+  hilfe: "Seit September 2026 kommen Kassen schrittweise dazu. Für die übrigen bleibt vorerst der alte Abruf."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Einige davon"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Stand der Krankenkassen prüfen und den Umstieg daran ausrichten"
+    verantwortlich: consultant
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "VSDM im Fachportal der gematik",
+        url: "https://fachportal.gematik.de/anwendungen/versichertenstammdaten-management",
+      }
+  geprueft_am: 2026-12-30
+
+- id: O3
+  frage: "Kennt der IT-Dienstleister Termin, Umfang und technische Anforderungen?"
+  hilfe: "Er richtet meist Netz, Kartenleser und PVS ein."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Auftaktgespräch mit PVS-Hersteller und IT-Dienstleister führen"
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-30
+
+- id: O4
+  frage: "Sind die Kosten für PVS, Kartenleser und Dienstleister geklärt?"
+  hilfe: "Fragt den Hersteller, ob VSDM 2.0 und PoPP im Wartungsvertrag enthalten sind."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Angebote einholen und mit der Finanzierungsvereinbarung abgleichen"
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-30
+
+- id: O5
+  frage: "Ist entschieden, welche eHealth-Kartenterminals bleiben?"
+  hilfe: "Für HBA, SMC-B und Notfalldaten sind sie weiter nötig. Nur zum Einlesen der Karte reicht ein USB-Leser."
+  antworten: [ja, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Bestand erfassen und je Platz festlegen, welches Gerät bleibt"
+    verantwortlich: consultant
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "PoPP im Fachportal der gematik",
+        url: "https://fachportal.gematik.de/telematikinfrastruktur/komponenten-dienste/popp",
+      }
+  geprueft_am: 2026-12-30
+
+- id: O6
+  frage: "Ist geprüft, ob die Datenschutzunterlagen angepasst werden müssen?"
+  hilfe: "Neu sind der PoPP-Service und der direkte Abruf bei den Krankenkassen."
+  antworten: [ja, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Verarbeitungsverzeichnis mit der zuständigen Person für Datenschutz prüfen"
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemKPT_PoPP,
+        version: 1.0.0,
+        kapitel: "5",
+        titel: "gemKPT_PoPP, Kapitel 5",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-30

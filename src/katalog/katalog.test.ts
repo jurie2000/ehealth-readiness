@@ -15,9 +15,10 @@ const ersetze = (datei: string, alt: string, neu: string) => {
   writeFileSync(datei, text.replace(alt, neu));
 };
 
-it("liefert das Modul TI-Gateway mit 34 Fragen", () => {
+it("liefert die Module mit ihren Fragen", () => {
   expect(katalog.map((m) => [m.id, m.fragen.length])).toEqual([
     ["ti-gateway", 34],
+    ["ti-popp-vsdm", 30],
   ]);
 });
 
@@ -25,7 +26,7 @@ it("nimmt ein neues Modul allein durch einen Ordner auf", () => {
   const ordner = kopie();
   cpSync(join(ordner, "ti-gateway"), join(ordner, "neu"), { recursive: true });
   ersetze(join(ordner, "neu/modul.yaml"), "id: ti-gateway", "id: neu");
-  expect(ladeKatalog(ordner).map((m) => m.id)).toEqual(["neu", "ti-gateway"]);
+  expect(ladeKatalog(ordner).map((m) => m.id)).toContain("neu");
 });
 
 it.each([

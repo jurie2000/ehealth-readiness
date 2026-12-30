@@ -2,7 +2,10 @@
 
 Prüft vor Projektstart, ob eine Praxis, ein MVZ oder eine Klinik für einen IT-Umstieg bereit ist, und macht aus jeder Lücke eine Maßnahme mit Verantwortlichen und spätestem Beginn.
 
-Das erste Modul prüft den **Umstieg auf das TI-Gateway** mit 34 Fragen aus Technik, Sicherheit, Prozessen und Organisation.
+Zwei Module gibt es bisher, beide mit Fragen aus Technik, Sicherheit, Prozessen und Organisation:
+
+- **Umstieg auf das TI-Gateway** (34 Fragen)
+- **Umstieg auf TI 2.0 mit PoPP und VSDM 2.0** (30 Fragen). VSDM 2.0 wird seit September 2026 pilotiert, ein Termin für den bundesweiten Umstieg steht noch nicht fest.
 
 **Direkt ausprobieren:** <https://jurie2000.github.io/ehealth-readiness/>
 

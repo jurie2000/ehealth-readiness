@@ -1,0 +1,191 @@
+# Vorläufe sind Schätzwerte und werden aus Projekten nachgeschärft.
+- id: F1
+  frage: "Ist der Ablauf am Empfang für den ersten Besuch im Quartal beschrieben?"
+  hilfe: "Karte einlesen, Nachweis erzeugen, Stammdaten bei der Krankenkasse abrufen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Ablauf mit dem Empfang durchgehen und als Kurzanleitung festhalten"
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - { typ: afo, id: A_26703, dokument: gemSpec_VSDM_2, version: 1.5.0 }
+    - { typ: afo, id: A_26713, dokument: gemSpec_VSDM_2, version: 1.5.0 }
+  geprueft_am: 2026-12-30
+
+- id: F2
+  frage: "Ist entschieden, ob die Stammdaten auch bei Folgebesuchen abgerufen werden?"
+  hilfe: "Das geht im selben Quartal ohne erneutes Stecken der Karte und lässt sich im PVS einstellen."
+  antworten: [ja, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Einstellung im PVS festlegen"
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - { typ: afo, id: A_26957, dokument: gemSpec_VSDM_2, version: 1.5.0 }
+    - { typ: afo, id: A_26958-01, dokument: gemSpec_VSDM_2, version: 1.5.0 }
+  geprueft_am: 2026-12-30
+
+- id: F3
+  frage: "Gibt es einen Ablauf für den Ausfall von Internet, PoPP-Service oder Krankenkassendienst?"
+  hilfe: "Dann liest das PVS nur die Grunddaten von der Karte. Für die Abrechnung gilt das Ersatzverfahren."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Ja, aber nicht geübt"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Ausfallablauf mit Ersatzverfahren festlegen und üben"
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - { typ: afo, id: A_28038, dokument: gemSpec_VSDM_2, version: 1.5.0 }
+    - {
+        typ: kapitel,
+        dokument: gemSpec_VSDM_2,
+        version: 1.5.0,
+        kapitel: "2.3.2",
+        titel: "gemSpec_VSDM_2, Kapitel 2.3.2",
+      }
+  geprueft_am: 2026-12-30
+
+- id: F4
+  frage: "Ist geklärt, wie das PVS in der Übergangszeit zwischen altem und neuem Abruf wählt?"
+  hilfe: "VSDM 1.0 läuft weiter, bis VSDM 2.0 bundesweit ausgerollt ist. Im besten Fall entscheidet das PVS selbst."
+  antworten: [ja, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Verhalten im Parallelbetrieb beim Hersteller erfragen"
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemSpec_VSDM_2,
+        version: 1.5.0,
+        kapitel: "6.10.3",
+        titel: "gemSpec_VSDM_2, Kapitel 6.10.3",
+      }
+    - {
+        typ: web,
+        titel: "VSDM im Fachportal der gematik",
+        url: "https://fachportal.gematik.de/anwendungen/versichertenstammdaten-management",
+      }
+  geprueft_am: 2026-12-30
+
+- id: F5
+  frage: "Ist ein Test geplant, ob die neue Prüfziffer in der Abrechnung ankommt?"
+  hilfe: "Das PVS muss die Prüfziffer aus VSDM 2.0 speichern und in die Abrechnung übernehmen."
+  antworten: [ja, nein, weiss_nicht]
+  sichtbar_wenn: { profil: einrichtung, ist: [praxis, mvz] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Probeabrechnung mit einem VSDM-2.0-Fall einplanen"
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 14
+  quellen:
+    - { typ: afo, id: A_26702, dokument: gemSpec_VSDM_2, version: 1.5.0 }
+    - { typ: afo, id: A_26900-01, dokument: gemSpec_VSDM_2, version: 1.5.0 }
+  geprueft_am: 2026-12-30
+
+- id: F6
+  frage: "Ist geklärt, wann ePA und E-Rezept im PVS auf PoPP wechseln?"
+  hilfe: "Für den Übergang stellt der PoPP-Service auch den bisherigen Prüfnachweis aus."
+  antworten: [ja, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Zeitplan für ePA und E-Rezept beim Hersteller erfragen"
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemKPT_PoPP,
+        version: 1.0.0,
+        kapitel: "4.1.1",
+        titel: "gemKPT_PoPP, Kapitel 4.1.1",
+      }
+  geprueft_am: 2026-12-30
+
+- id: F7
+  frage: "Ist festgelegt, wie Karten bei Hausbesuchen eingelesen werden?"
+  hilfe: "Für PoPP braucht es unterwegs eine Internetverbindung und ein PVS, das mobil nutzbar ist."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  sichtbar_wenn: { profil: hausbesuche, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Mobile Lösung mit dem PVS-Hersteller klären"
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 28
+  quellen:
+    - {
+        typ: kapitel,
+        dokument: gemSpec_PoPP_Service,
+        version: 1.1.0,
+        kapitel: "2.3.2.1",
+        titel: "gemSpec_PoPP_Service, Kapitel 2.3.2.1",
+      }
+    - {
+        typ: kapitel,
+        dokument: gemKPT_PoPP,
+        version: 1.0.0,
+        kapitel: "4.5.2",
+        titel: "gemKPT_PoPP, Kapitel 4.5.2",
+      }
+  geprueft_am: 2026-12-30
+
+- id: F8
+  frage: "Gibt es Testfälle für alle Abläufe, die am ersten Tag funktionieren müssen?"
+  hilfe: "Zum Beispiel Erstbesuch, Folgebesuch, Ausfall, E-Rezept und ePA."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    teilweise: "Ja, aber die Abnahme ist offen"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Testliste für den ersten Tag erstellen und die Abnahme zuordnen"
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-30
+
+- id: F9
+  frage: "Weiß das Team, was sich am Empfang ändert und wen es bei Störungen anruft?"
+  hilfe: "Die Stammdaten kommen künftig von der Krankenkasse. Die Karte wird nicht mehr aktualisiert."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Kurzinfo mit Ablauf und Rufnummern verteilen"
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "VSDM im Fachportal der gematik",
+        url: "https://fachportal.gematik.de/anwendungen/versichertenstammdaten-management",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-30

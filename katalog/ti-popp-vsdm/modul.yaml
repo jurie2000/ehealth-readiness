@@ -1,0 +1,52 @@
+id: ti-popp-vsdm
+titel: Umstieg auf TI 2.0 mit PoPP und VSDM 2.0
+version: 0.1.0
+beschreibung: Prüft die Voraussetzungen für den Anwesenheitsnachweis PoPP und den Abruf der Versichertendaten direkt bei der Krankenkasse.
+profil:
+  - id: einrichtung
+    frage: Einrichtung
+    typ: auswahl
+    optionen:
+      - { wert: praxis, text: Arztpraxis }
+      - { wert: mvz, text: MVZ }
+      - { wert: klinik, text: Klinik }
+      - { wert: apotheke, text: Apotheke }
+      - { wert: andere, text: Andere Einrichtung }
+  - id: standorte
+    frage: Standorte
+    typ: zahl
+  - id: ti_zugang
+    frage: Heutiger TI-Zugang
+    typ: auswahl
+    # Kürzel wie im Modul ti-gateway
+    optionen:
+      - { wert: kon, text: Konnektor in der Einrichtung }
+      - { wert: kon_gehostet, text: Konnektor im Rechenzentrum }
+      - { wert: gateway, text: TI-Gateway }
+      - { wert: keiner, text: Noch kein TI-Zugang }
+  - id: pvs_name
+    frage: PVS oder KIS mit Version
+    typ: text
+  - id: pvs_betrieb
+    frage: Betrieb von PVS oder KIS
+    typ: auswahl
+    optionen:
+      - { wert: lokal, text: Lokal }
+      - { wert: cloud, text: Cloud }
+  - id: leser
+    frage: Geplante Lesegeräte für die Gesundheitskarte
+    typ: mehrfach
+    optionen:
+      - { wert: ehkt, text: eHealth-Kartenterminal }
+      - { wert: usb, text: Einfacher USB-Kartenleser }
+  - id: hausbesuche
+    frage: Hausbesuche oder mobile Einsätze
+    typ: auswahl
+    optionen:
+      - { wert: "ja", text: Ja }
+      - { wert: "nein", text: Nein }
+bereiche:
+  - { id: technik, titel: Technik und Infrastruktur, kurz: Technik }
+  - { id: sicherheit, titel: Sicherheit und Identitäten, kurz: Sicherheit }
+  - { id: prozesse, titel: Prozesse und Fachbereich, kurz: Prozesse }
+  - { id: organisation, titel: Organisation und Compliance, kurz: Organisation }

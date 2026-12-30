@@ -32,6 +32,5 @@ Der späteste Beginn einer Maßnahme ist der Termin des Tors minus Vorlauf in Ka
 
 ## Nächste Schritte
 
-1. Modul für TI 2.0 mit PoPP und VSDM 2.0
-2. Netzpläne aus dem [TI Visualizer](https://github.com/jurie2000/ti-visualizer) einlesen, um Profilfelder vorzubelegen
-3. Module für FHIR-Schnittstellen und für KI und RAG im regulierten Umfeld
+1. Netzpläne aus dem [TI Visualizer](https://github.com/jurie2000/ti-visualizer) einlesen, um Profilfelder vorzubelegen
+2. Module für FHIR-Schnittstellen und für KI und RAG im regulierten Umfeld
