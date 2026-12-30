@@ -4,6 +4,8 @@ Prüft vor Projektstart, ob eine Praxis, ein MVZ oder eine Klinik für einen IT-
 
 Das erste Modul prüft den **Umstieg auf das TI-Gateway** mit 34 Fragen aus Technik, Sicherheit, Prozessen und Organisation.
 
+**Direkt ausprobieren:** <https://jurie2000.github.io/ehealth-readiness/>
+
 ## So läuft eine Prüfung ab
 
 1. **Profil:** Einrichtung, heutiger TI-Zugang, PVS und Termine. Das Profil bestimmt, welche Fragen erscheinen.
