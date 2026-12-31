@@ -1,0 +1,208 @@
+- id: S1
+  frage: "Läuft die FHIR-Schnittstelle im Echtbetrieb ausschließlich über HTTPS?"
+  hilfe: "Das gilt auch im internen Netz. Das ISiK-Basismodul schreibt es für den Echtbetrieb vor."
+  antworten: [ja, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "HTTP abschalten, Zertifikate einrichten und die Verschlüsselung an jeder Verbindung prüfen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 20
+  quellen:
+    - {
+        typ: web,
+        titel: "ISiK Basis Stufe 5, Festlegungen zur REST-Schnittstelle",
+        url: "https://simplifier.net/guide/isik-basis-stufe-5/Einfuehrung/Festlegungen/UebergreifendeFestlegungen_Rest?version=5.0.0-rc2",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S2
+  frage: "Meldet sich jedes System mit eigener Kennung an der FHIR-Schnittstelle an?"
+  hilfe: "Die ISiK-Bestätigung für das Basismodul prüft die Anmeldung nicht. Die Klinik muss sie deshalb selbst verlangen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Jedes System hat eine eigene Kennung"
+    nein: "Zugriff ohne Anmeldung möglich"
+    teilweise: "Einzelne Systeme teilen sich eine Kennung"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Für jedes angebundene System eine eigene Kennung einrichten und gemeinsame oder anonyme Zugänge sperren."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "ISiK Basis Stufe 5, Festlegungen zur REST-Schnittstelle",
+        url: "https://simplifier.net/guide/isik-basis-stufe-5/Einfuehrung/Festlegungen/UebergreifendeFestlegungen_Rest?version=5.0.0-rc2",
+      }
+    - {
+        typ: web,
+        titel: "ISiK und NIS-2 an Krankenhaus-Schnittstellen",
+        url: "https://netzpalaver.de/2026/12/09/krankenhaus-schnittstellen-warum-isik-und-nis2-die-integration-zur-sicherheitsfrage-machen/",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S3
+  frage: "Sieht jedes angebundene System nur die Daten, die es braucht?"
+  hilfe: "Beispiel: Ein Terminportal braucht keine Befunde."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Rechte sind begrenzt und getestet"
+    nein: "Jedes System sieht alles"
+    teilweise: "Rechte sind begrenzt, aber nicht getestet"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Rechte je System und Datenart festlegen, einrichten und mit unzulässigen Abfragen testen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "ISiK Connect Stufe 5, ISiK und SMART",
+        url: "https://simplifier.net/guide/isik-connect-stufe-5/ImplementationGuide-markdown-ISiKundSMART?version=current",
+      }
+    - {
+        typ: web,
+        titel: "§ 30 BSIG",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/__30.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S4
+  frage: "Prüft der FHIR-Server bei jedem Zugriff Ablauf, Ziel und Umfang des Tokens?"
+  hilfe: "Auch ein widerrufenes Token muss abgewiesen werden."
+  antworten: [ja, nein, weiss_nicht]
+  sichtbar_wenn: { profil: inhalte, ist: [apps] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Vier Fälle testen: abgelaufenes, widerrufenes, fremdes und zu knapp berechtigtes Token müssen abgewiesen werden."
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "ISiK Connect Stufe 5, ISiK und SMART",
+        url: "https://simplifier.net/guide/isik-connect-stufe-5/ImplementationGuide-markdown-ISiKundSMART?version=current",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S5
+  frage: "Werden Zugriffe auf Patientendaten über die Schnittstelle protokolliert und ausgewertet?"
+  hilfe: "Das Protokoll sollte System, Zeitpunkt, Patient und Art des Zugriffs zeigen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Protokolliert und ausgewertet"
+    nein: "Nicht protokolliert"
+    teilweise: "Protokolliert, aber nicht ausgewertet"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Protokollierung einschalten, Aufbewahrung festlegen und eine regelmäßige Auswertung vereinbaren."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "ISiK und NIS-2 an Krankenhaus-Schnittstellen",
+        url: "https://netzpalaver.de/2026/12/09/krankenhaus-schnittstellen-warum-isik-und-nis2-die-integration-zur-sicherheitsfrage-machen/",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: S6
+  frage: "Sind die HL7-v2-Verbindungen verschlüsselt oder in einem eigenen Netzbereich abgeschottet?"
+  hilfe: "HL7 v2 über MLLP bringt selbst weder Verschlüsselung noch Anmeldung mit."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Alle Verbindungen sind geschützt"
+    nein: "Offen im Kliniknetz"
+    teilweise: "Ein Teil ist geschützt"
+  sichtbar_wenn: { profil: hl7v2, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "HL7-v2-Verbindungen per TLS mit Zertifikaten auf beiden Seiten absichern oder in ein getrenntes Netzsegment legen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "ISiK und NIS-2 an Krankenhaus-Schnittstellen",
+        url: "https://netzpalaver.de/2026/12/09/krankenhaus-schnittstellen-warum-isik-und-nis2-die-integration-zur-sicherheitsfrage-machen/",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S7
+  frage: "Ist der Zugriff von außen über einen vorgelagerten Schutz geführt?"
+  hilfe: "Zum Beispiel über ein API-Gateway oder einen Reverse Proxy. Das KIS sollte nie direkt aus dem Internet erreichbar sein."
+  antworten: [ja, nein, weiss_nicht]
+  sichtbar_wenn: { profil: extern, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Externe Zugriffe über einen vorgelagerten Dienst leiten, Anfragen begrenzen und vor dem Start einen Penetrationstest durchführen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 45
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: S8
+  frage: "Hat der Cloud-Anbieter ein aktuelles C5-Testat Typ 2?"
+  hilfe: "Für neue Systeme reicht in den ersten 18 Monaten Typ 1. Außerdem muss die Verarbeitung an einem zulässigen Ort stattfinden."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Typ 2 liegt vor"
+    nein: "Kein ausreichendes Testat"
+    teilweise: "Typ 1 mit gültiger Übergangsregel"
+  sichtbar_wenn: { profil: pvs_betrieb, ist: [cloud] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "C5-Prüfbericht anfordern, Verarbeitungsort prüfen und die Kriterien für Kunden umsetzen."
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 60
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 393 SGB V",
+        url: "https://www.gesetze-im-internet.de/sgb_5/__393.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S9
+  frage: "Werden Ablaufdaten von Zertifikaten und Sicherheitsupdates der Schnittstellen überwacht?"
+  hilfe: "Ein abgelaufenes Zertifikat legt alle angebundenen Systeme auf einmal still."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Zertifikate und Komponenten in die Überwachung aufnehmen und eine zuständige Person benennen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 30 BSIG",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/__30.html",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31

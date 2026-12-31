@@ -1,0 +1,53 @@
+id: fhir-isik
+titel: FHIR-Schnittstellen und ISiK Stufe 5
+version: 0.1.0
+beschreibung: Prüft, ob Klinik, KIS und Subsysteme für ISiK Stufe 5 ab dem 31.05.2027 und für einen sicheren FHIR-Betrieb bereit sind.
+profil:
+  - id: einrichtung
+    frage: Einrichtung
+    typ: auswahl
+    # Die Pflicht zu ISiK gilt für zugelassene Krankenhäuser (§ 373 Abs. 5 SGB V)
+    optionen:
+      - { wert: klinik, text: Krankenhaus }
+      - { wert: reha, text: Vorsorge- oder Reha-Klinik }
+      - { wert: andere, text: Andere Einrichtung }
+  - id: standorte
+    frage: Standorte
+    typ: zahl
+  - id: pvs_name
+    frage: KIS mit Version
+    typ: text
+  - id: pvs_betrieb
+    frage: Betrieb des KIS
+    typ: auswahl
+    optionen:
+      - { wert: lokal, text: Lokal }
+      - { wert: cloud, text: Cloud }
+  - id: inhalte
+    frage: Was soll über FHIR laufen?
+    typ: mehrfach
+    optionen:
+      - { wert: stammdaten, text: Patienten- und Falldaten }
+      - { wert: dokumente, text: Dokumente }
+      - { wert: termine, text: Termine }
+      - { wert: medikation, text: Medikation }
+      - { wert: vital, text: Vitalwerte }
+      - { wert: intensiv, text: Übergabe Intensiv- und Normalstation }
+      - { wert: apps, text: Apps mit Start aus dem KIS }
+  - id: hl7v2
+    frage: Laufen noch Schnittstellen mit HL7 v2?
+    typ: auswahl
+    optionen:
+      - { wert: "ja", text: Ja }
+      - { wert: "nein", text: Nein }
+  - id: extern
+    frage: Zugriff von außerhalb des Kliniknetzes, etwa ein Portal
+    typ: auswahl
+    optionen:
+      - { wert: "ja", text: Ja }
+      - { wert: "nein", text: Nein }
+bereiche:
+  - { id: technik, titel: Technik und Schnittstellen, kurz: Technik }
+  - { id: sicherheit, titel: Sicherheit und Zugriff, kurz: Sicherheit }
+  - { id: prozesse, titel: Daten und Prozesse, kurz: Prozesse }
+  - { id: organisation, titel: Organisation und Compliance, kurz: Organisation }

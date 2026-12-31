@@ -1,0 +1,295 @@
+- id: T1
+  frage: "Ist das KIS bis zum 31.05.2027 für ISiK Stufe 5 bestätigt?"
+  hilfe: "Ab diesem Tag ist Stufe 5 für Krankenhausinformationssysteme verbindlich. Bestätigungen für Stufe 3 gelten laut gematik voraussichtlich bis dahin."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Bestätigt oder Termin schriftlich zugesagt"
+    nein: "Keine Zusage"
+    teilweise: "Zugesagt, aber ohne Termin"
+  sichtbar_wenn: { profil: einrichtung, ist: [klinik] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Schriftlichen Termin für Bestätigung und Update beim KIS-Hersteller einholen und in den Projektplan übernehmen."
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 120
+  quellen:
+    - {
+        typ: web,
+        titel: "GIGV, Anlage 1 Nr. 002",
+        url: "https://www.gesetze-im-internet.de/gigv_2024/anlage_1.html",
+      }
+    - {
+        typ: web,
+        titel: "ISiK im Fachportal der gematik",
+        url: "https://fachportal.gematik.de/informationen-fuer/isik",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T2
+  frage: "Decken KIS und Subsysteme alle ISiK-Module ab, die der Anwendungsfall braucht?"
+  hilfe: "Verbindlich geprüft werden in Stufe 5 Basis, Dokumentenaustausch, Vitalparameter, Intensiv- und Normalstation, Terminplanung, Medikation und Connect."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Alle benötigten Module sind abgedeckt"
+    nein: "Lücken ohne Ersatz oder ungeprüft"
+    teilweise: "Lücken mit Ersatz oder Termin"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Benötigte Module je System gegen den bestätigten Umfang abgleichen und für jede Lücke Ersatz oder Termin klären."
+    verantwortlich: consultant
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "IOP-Anforderungen ISiK Stufe 5, Version 1.0.0",
+        url: "https://www.ina.gematik.de/fileadmin/user_upload/IOP-Afo_ISiK_Stufe_5.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T3
+  frage: "Ist für jedes Subsystem geklärt, ob es selbst bestätigt sein muss?"
+  hilfe: "Das kann auch PDMS, elektronische Kurve, Archiv, Dokumentenverwaltung, Medikationssoftware oder Terminverwaltung betreffen, wenn sie das führende System für ihre Daten sind."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Für alle Systeme geklärt"
+    nein: "Nicht geklärt"
+    teilweise: "Für einen Teil geklärt"
+  sichtbar_wenn: { profil: einrichtung, ist: [klinik] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Alle Systeme mit versorgungsrelevanten Daten auflisten und mit der Übersicht der bestätigungsrelevanten Systeme abgleichen."
+    verantwortlich: consultant
+    vorlauf_tage: 20
+  quellen:
+    - {
+        typ: web,
+        titel: "Bestätigungsrelevante Systeme, ISiK Stufe 5",
+        url: "https://github.com/gematik/spec-ISiK-Basismodul/blob/main-stufe-5/Material/Basis/250613_Best%C3%A4tigungsrelevante%20Systeme_Stufe-5.pdf",
+      }
+    - {
+        typ: web,
+        titel: "§ 373 SGB V",
+        url: "https://www.gesetze-im-internet.de/sgb_5/__373.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T4
+  frage: "Gibt es ein Verzeichnis aller Schnittstellen mit Standard, Version und Verantwortlichen?"
+  hilfe: "Es sollte auch die Verbindungen über den Kommunikationsserver enthalten."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Vollständig und aktuell"
+    nein: "Nicht vorhanden"
+    teilweise: "Vorhanden, aber lückenhaft"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: gelb, tor: projektstart }
+  massnahme:
+    text: "Schnittstellen aus Kommunikationsserver, KIS und Subsystemen erfassen und je Verbindung eine verantwortliche Person benennen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 20
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: T5
+  frage: "Gibt es eine Testumgebung mit Testdaten ohne Patientenbezug?"
+  hilfe: "Sie sollte dieselben Versionen nutzen wie der spätere Echtbetrieb."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Ja, mit denselben Versionen"
+    nein: "Nicht vorhanden oder mit echten Daten"
+    teilweise: "Vorhanden, aber mit anderen Versionen"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Testumgebung für KIS und angebundene Systeme aufbauen und mit erfundenen Testpatienten füllen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 45
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: T6
+  frage: "Ist festgelegt, welches System die Dokumente führt und über ISiK bereitstellt?"
+  hilfe: "Infrage kommen KIS, Archiv oder Dokumentenverwaltung. Mehrere führende Systeme ergeben doppelte oder veraltete Dokumente."
+  antworten: [ja, nein, weiss_nicht]
+  sichtbar_wenn: { profil: inhalte, ist: [dokumente] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Führendes System je Dokumentart festlegen und dessen Unterstützung für den ISiK-Dokumentenaustausch bestätigen lassen."
+    verantwortlich: kunde
+    vorlauf_tage: 20
+  quellen:
+    - {
+        typ: web,
+        titel: "Bestätigungsrelevante Systeme, ISiK Stufe 5",
+        url: "https://github.com/gematik/spec-ISiK-Basismodul/blob/main-stufe-5/Material/Basis/250613_Best%C3%A4tigungsrelevante%20Systeme_Stufe-5.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T7
+  frage: "Ist ein einziges System terminführend, und bietet es die ISiK-Terminplanung an?"
+  hilfe: "Ein Portal, das selbst Termine führt, ist genauso bestätigungsrelevant wie das KIS."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Ein führendes System mit ISiK-Terminplanung"
+    nein: "Nicht festgelegt"
+    teilweise: "Festgelegt, aber noch ohne Schnittstelle"
+  sichtbar_wenn: { profil: inhalte, ist: [termine] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Terminführendes System festlegen und Buchung, Änderung und Absage über die Schnittstelle testen."
+    verantwortlich: kunde
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "Bestätigungsrelevante Systeme, ISiK Stufe 5",
+        url: "https://github.com/gematik/spec-ISiK-Basismodul/blob/main-stufe-5/Material/Basis/250613_Best%C3%A4tigungsrelevante%20Systeme_Stufe-5.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T8
+  frage: "Ist geklärt, welche Medikationsdaten das System über ISiK liefert?"
+  hilfe: "Das Modul trennt Medikationsstatus, Verordnung und Verabreichung. Ein System muss nicht alle drei anbieten."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Alle benötigten Teile sind bestätigt"
+    nein: "Nicht geklärt"
+    teilweise: "Einzelne Teile fehlen noch"
+  sichtbar_wenn: { profil: inhalte, ist: [medikation] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Benötigte Teile der Medikation festlegen und die Unterstützung beim Hersteller des führenden Systems abfragen."
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "Bestätigungsrelevante Systeme, ISiK Stufe 5",
+        url: "https://github.com/gematik/spec-ISiK-Basismodul/blob/main-stufe-5/Material/Basis/250613_Best%C3%A4tigungsrelevante%20Systeme_Stufe-5.pdf",
+      }
+    - {
+        typ: web,
+        titel: "IOP-Anforderungen ISiK Stufe 5, Version 1.0.0",
+        url: "https://www.ina.gematik.de/fileadmin/user_upload/IOP-Afo_ISiK_Stufe_5.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T9
+  frage: "Liefert das führende System die benötigten Vitalwerte mit Einheit und Zeitpunkt?"
+  hilfe: "Je nach Haus ist das die elektronische Kurve, das PDMS oder das KIS."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  sichtbar_wenn: { profil: inhalte, ist: [vital] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Benötigte Vitalwerte auflisten und mit Beispieldaten aus dem führenden System prüfen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "Bestätigungsrelevante Systeme, ISiK Stufe 5",
+        url: "https://github.com/gematik/spec-ISiK-Basismodul/blob/main-stufe-5/Material/Basis/250613_Best%C3%A4tigungsrelevante%20Systeme_Stufe-5.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T10
+  frage: "Kommen die Daten bei Verlegung zwischen Intensiv- und Normalstation vollständig an?"
+  hilfe: "PDMS und KIS nehmen dabei unterschiedliche Rollen ein. Beide Richtungen brauchen einen Test."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Beide Richtungen getestet"
+    nein: "Nicht getestet"
+    teilweise: "Eine Richtung getestet"
+  sichtbar_wenn: { profil: inhalte, ist: [intensiv] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Verlegung in beide Richtungen mit Testpatienten durchspielen und fehlende Werte mit den Herstellern klären."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "Bestätigungsrelevante Systeme, ISiK Stufe 5",
+        url: "https://github.com/gematik/spec-ISiK-Basismodul/blob/main-stufe-5/Material/Basis/250613_Best%C3%A4tigungsrelevante%20Systeme_Stufe-5.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T11
+  frage: "Unterstützt das KIS den Start von Apps nach ISiK Connect?"
+  hilfe: "ISiK Connect baut auf SMART App Launch auf. Bestätigt wird in Stufe 5 nur der Server mit den Daten, nicht der Autorisierungsserver oder die App."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Start aus dem KIS getestet"
+    nein: "Nicht unterstützt"
+    teilweise: "Zugesagt, aber nicht getestet"
+  sichtbar_wenn: { profil: inhalte, ist: [apps] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Autorisierungsserver, KIS und App gemeinsam testen und klären, wer den Autorisierungsserver betreibt."
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 60
+  quellen:
+    - {
+        typ: web,
+        titel: "ISiK Connect Stufe 5, ISiK und SMART",
+        url: "https://simplifier.net/guide/isik-connect-stufe-5/ImplementationGuide-markdown-ISiKundSMART?version=current",
+      }
+    - {
+        typ: web,
+        titel: "IOP-Anforderungen ISiK Stufe 5, Version 1.0.0",
+        url: "https://www.ina.gematik.de/fileadmin/user_upload/IOP-Afo_ISiK_Stufe_5.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T12
+  frage: "Gibt es einen Plan, welche HL7-v2-Schnittstellen bleiben und welche abgelöst werden?"
+  hilfe: "Im Übergang laufen beide Wege oft parallel. Ohne Plan landen Daten doppelt im Zielsystem."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Für alle Schnittstellen entschieden"
+    nein: "Kein Plan"
+    teilweise: "Für einen Teil entschieden"
+  sichtbar_wenn: { profil: hl7v2, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Je HL7-v2-Schnittstelle entscheiden: behalten, ablösen oder abschalten, jeweils mit Termin."
+    verantwortlich: consultant
+    vorlauf_tage: 30
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31

@@ -152,7 +152,7 @@ export function Profil({ a }: { a: Assessment }) {
   const { projektstart, go_live } = a.termine;
   return (
     <>
-      <h1>Wer steigt um?</h1>
+      <h1>Wer wird geprüft?</h1>
       <p className="leise einleitung">
         Das Profil wird nicht bewertet. Es bestimmt, welche Fragen erscheinen.
       </p>

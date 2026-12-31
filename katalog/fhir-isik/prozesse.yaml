@@ -1,0 +1,177 @@
+- id: P1
+  frage: "Ist der erste Anwendungsfall mit Nutzen und fachlich verantwortlicher Person festgelegt?"
+  hilfe: "Beispiel: Das Aufnahmeteam übernimmt Termine aus dem Portal, ohne sie abzutippen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Beschrieben, mit verantwortlicher Person"
+    nein: "Nicht festgelegt"
+    teilweise: "Beschrieben, aber ohne verantwortliche Person"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Einen Anwendungsfall auswählen, Nutzen messbar beschreiben und eine verantwortliche Person aus dem Fachbereich benennen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: P2
+  frage: "Steht für jede Datenart fest, welches System führt?"
+  hilfe: "Ohne diese Festlegung überschreiben sich Systeme gegenseitig."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Für alle Datenarten"
+    nein: "Nicht festgelegt"
+    teilweise: "Für einen Teil"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Führendes System je Datenart in einer Tabelle festhalten und von Fachbereich und IT freigeben lassen."
+    verantwortlich: consultant
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "Bestätigungsrelevante Systeme, ISiK Stufe 5",
+        url: "https://github.com/gematik/spec-ISiK-Basismodul/blob/main-stufe-5/Material/Basis/250613_Best%C3%A4tigungsrelevante%20Systeme_Stufe-5.pdf",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: P3
+  frage: "Sind hausinterne Codes den geforderten Standards zugeordnet?"
+  hilfe: "ISiK nutzt unter anderem SNOMED CT und LOINC. Eigene Kürzel für Stationen, Dokumente oder Messwerte brauchen eine Zuordnung."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Zugeordnet und gepflegt"
+    nein: "Nicht zugeordnet"
+    teilweise: "Teilweise zugeordnet"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Hauseigene Kataloge auflisten, Zuordnung erstellen und eine Person für die Pflege benennen."
+    verantwortlich: kunde
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "ISiK Basis, Release Notes",
+        url: "https://gemspec.gematik.de/ig/fhir/isik/basis/6.0.0/ReleaseNotes.html",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: P4
+  frage: "Werden FHIR-Daten nach jedem Update gegen feste Paketversionen geprüft?"
+  hilfe: "Die Bestätigung gilt für eine bestimmte Softwareversion. Ein Update oder eine geänderte Zuordnung kann die Daten verändern."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Automatisch nach jedem Update"
+    nein: "Keine Prüfung"
+    teilweise: "Nur gelegentlich"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Automatische Validierung mit festen Paketversionen einrichten und Ergebnisse je Release aufbewahren."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "ISiK-Bestätigung und Prüfungen im Betrieb",
+        url: "https://medvertical.com/de/blog/isik-bestaetigung-und-pruefungen-im-betrieb",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P5
+  frage: "Fällt es auf, wenn eine Nachricht abgelehnt wird oder nicht ankommt?"
+  hilfe: "Entscheidend ist, dass jemand die Meldung bekommt und weiß, was zu tun ist."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Alarm und Zuständigkeit geregelt"
+    nein: "Nein"
+    teilweise: "Fehler stehen nur im Protokoll"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Überwachung mit Alarm einrichten und festlegen, wer Fehler in welcher Zeit bearbeitet."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 21
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: P6
+  frage: "Sind Zusammenführung, Storno und Verlegung von Patienten und Fällen getestet?"
+  hilfe: "Diese Sonderfälle führen am ehesten dazu, dass Daten beim falschen Patienten landen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Alle Sonderfälle getestet"
+    nein: "Nicht getestet"
+    teilweise: "Ein Teil getestet"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Testfälle für Zusammenführung, Storno, Verlegung und Namensgleichheit durchspielen und vom Fachbereich abnehmen lassen."
+    verantwortlich: kunde
+    vorlauf_tage: 21
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: P7
+  frage: "Können die Stationen weiterarbeiten, wenn die Schnittstelle ausfällt?"
+  hilfe: "Dazu gehört auch das Nachtragen der Daten nach dem Ausfall."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Beschrieben und geübt"
+    nein: "Kein Ersatzverfahren"
+    teilweise: "Beschrieben, aber nicht geübt"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Ersatzverfahren beschreiben, auf den Stationen auslegen und einmal üben."
+    verantwortlich: kunde
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 30 BSIG",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/__30.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P8
+  frage: "Nimmt der Fachbereich die Schnittstelle mit festen Testfällen ab?"
+  hilfe: "Eine technische Prüfung zeigt nicht, ob die richtigen Werte an der richtigen Stelle stehen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Testfälle und Abnahme sind geplant"
+    nein: "Keine fachliche Abnahme"
+    teilweise: "Abnahme ohne feste Testfälle"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Testfälle mit erwartetem Ergebnis schreiben und die Abnahme unterschreiben lassen."
+    verantwortlich: kunde
+    vorlauf_tage: 21
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31

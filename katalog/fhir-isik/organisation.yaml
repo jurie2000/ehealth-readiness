@@ -1,0 +1,143 @@
+- id: O1
+  frage: "Sind Budget und Personal für die Umsetzung bis zum 31.05.2027 eingeplant?"
+  hilfe: "Zugelassene Krankenhäuser müssen Systeme einsetzen, die das Konformitätsverfahren bestanden haben."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Freigegeben"
+    nein: "Nicht eingeplant"
+    teilweise: "Beantragt"
+  sichtbar_wenn: { profil: einrichtung, ist: [klinik] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Aufwand für Update, Tests und Schulung schätzen und von der Geschäftsführung freigeben lassen."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 373 SGB V",
+        url: "https://www.gesetze-im-internet.de/sgb_5/__373.html",
+      }
+    - {
+        typ: web,
+        titel: "GIGV, Anlage 1 Nr. 002",
+        url: "https://www.gesetze-im-internet.de/gigv_2024/anlage_1.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O2
+  frage: "Liegt der Konformitätsbescheid für genau eure Module und Version vor?"
+  hilfe: "Eine Bestätigung gilt nicht pauschal für das ganze Produkt."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Liegt vor und passt"
+    nein: "Liegt nicht vor"
+    teilweise: "Liegt vor, aber für eine andere Version"
+  sichtbar_wenn: { profil: einrichtung, ist: [klinik] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Bescheid beim Hersteller anfordern und Modul, Rolle und Softwareversion mit der eigenen Installation vergleichen."
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "Bestätigungsverfahren ISiK",
+        url: "https://fachportal.gematik.de/zielgruppen/primaersystemhersteller/isik/bestaetigungsverfahren-isik",
+      }
+    - {
+        typ: web,
+        titel: "ISiK-Bestätigung und Prüfungen im Betrieb",
+        url: "https://medvertical.com/de/blog/isik-bestaetigung-und-pruefungen-im-betrieb",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O3
+  frage: "Regelt der Vertrag Updates auf neue ISiK-Stufen und deren Kosten?"
+  hilfe: "Stufe 6 ist seit dem 01.07.2026 veröffentlicht. Ab wann sie verbindlich wird, steht noch nicht fest."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Fristen und Kosten sind geregelt"
+    nein: "Nicht geregelt"
+    teilweise: "Nur teilweise geregelt"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Vertrag um Lieferfristen, Kosten und Testunterstützung für neue Stufen ergänzen."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "ISiK im Fachportal der gematik",
+        url: "https://fachportal.gematik.de/informationen-fuer/isik",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O4
+  frage: "Gibt es eine verantwortliche Person für Schnittstellen, mit Vertretung?"
+  hilfe: "Sie entscheidet über neue Anbindungen und kennt die Ansprechpartner der Hersteller."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Benannt, mit Vertretung"
+    nein: "Niemand benannt"
+    teilweise: "Benannt, ohne Vertretung"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Verantwortliche Person und Vertretung benennen und den Weg für neue Anbindungen festlegen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: O5
+  frage: "Sind Rechtsgrundlage, Verträge und Datenschutz für jeden Empfänger geprüft?"
+  hilfe: "Neue Empfänger von Patientendaten gehören ins Verarbeitungsverzeichnis. Oft ist eine Datenschutz-Folgenabschätzung nötig."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Für alle Empfänger geprüft"
+    nein: "Nicht geprüft"
+    teilweise: "Für einen Teil geprüft"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Empfänger auflisten und mit der Datenschutzstelle Rechtsgrundlage, Auftragsverarbeitung und Folgenabschätzung klären."
+    verantwortlich: kunde
+    vorlauf_tage: 45
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: O6
+  frage: "Sind die Schnittstellen und ihre Anbieter Teil der Risikoanalyse?"
+  hilfe: "Einrichtungen, die unter NIS-2 fallen, müssen auch die Sicherheit der Lieferkette betrachten."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Schnittstellen, Kommunikationsserver und Hersteller in die Risikoanalyse aufnehmen und Maßnahmen ableiten."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 30 BSIG",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/__30.html",
+      }
+  geprueft_am: 2026-12-31

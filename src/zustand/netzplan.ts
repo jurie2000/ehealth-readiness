@@ -47,7 +47,7 @@ const EINRICHTUNG: Record<string, string> = {
   oid_zahnarztpraxis: "praxis",
   oid_praxis_psychotherapeut: "praxis",
   oid_krankenhaus: "klinik",
-  "oid_institution-vorsorge-reha": "klinik",
+  "oid_institution-vorsorge-reha": "reha",
   oid_oeffentliche_apotheke: "apotheke",
   oid_krankenhausapotheke: "apotheke",
   "oid_institution-pflege": "andere",
