@@ -1,0 +1,147 @@
+{
+  "format": "ti-visualizer",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-31T10:00:00.000Z",
+  "catalogVersion": "1",
+  "topology": {
+    "name": "MVZ Musterstadt",
+    "description": "",
+    "simDate": "2026-12-31",
+    "nodes": [
+      {
+        "id": "pvs",
+        "type": "pvs",
+        "position": {
+          "x": 50,
+          "y": 50
+        },
+        "fault": null,
+        "label": "Muster-PVS 5.1"
+      },
+      {
+        "id": "srv",
+        "type": "server",
+        "position": {
+          "x": 50,
+          "y": 150
+        },
+        "fault": null
+      },
+      {
+        "id": "kt1",
+        "type": "kt",
+        "position": {
+          "x": 100,
+          "y": 50
+        },
+        "fault": null,
+        "cards": [
+          {
+            "kind": "smcb",
+            "expires": "2030-01-01",
+            "institution": "oid_praxis_arzt"
+          },
+          {
+            "kind": "egk",
+            "expires": "2030-01-01"
+          }
+        ]
+      },
+      {
+        "id": "kt2",
+        "type": "kt",
+        "position": {
+          "x": 700,
+          "y": 50
+        },
+        "fault": null,
+        "cards": [
+          {
+            "kind": "smcb",
+            "expires": "2030-01-01",
+            "institution": "oid_praxis_arzt"
+          }
+        ]
+      },
+      {
+        "id": "kon",
+        "type": "kon",
+        "position": {
+          "x": 200,
+          "y": 50
+        },
+        "fault": null
+      },
+      {
+        "id": "kim",
+        "type": "kimcm",
+        "position": {
+          "x": 250,
+          "y": 50
+        },
+        "fault": null
+      },
+      {
+        "id": "erp",
+        "type": "erp",
+        "position": {
+          "x": 2000,
+          "y": 50
+        },
+        "fault": null
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "ends": [
+          {
+            "node": "srv",
+            "port": "soft"
+          },
+          {
+            "node": "pvs",
+            "port": "host"
+          }
+        ],
+        "fault": null
+      }
+    ],
+    "zones": [
+      {
+        "id": "a",
+        "label": "Haus A",
+        "area": {
+          "x": 0,
+          "y": 0,
+          "w": 500,
+          "h": 500
+        },
+        "kind": "gebaeude"
+      },
+      {
+        "id": "b",
+        "label": "Haus B",
+        "area": {
+          "x": 600,
+          "y": 0,
+          "w": 500,
+          "h": 500
+        },
+        "kind": "gebaeude"
+      },
+      {
+        "id": "r",
+        "label": "Rechenzentrum",
+        "area": {
+          "x": 1200,
+          "y": 0,
+          "w": 500,
+          "h": 500
+        },
+        "kind": "gebaeude",
+        "facility": "rechenzentrum"
+      }
+    ]
+  }
+}

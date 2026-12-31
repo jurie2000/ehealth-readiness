@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Assessment } from "../engine/assessment.ts";
 import type { Profilfeld } from "../katalog/schema.ts";
 import { TOR } from "../texte.ts";
+import { belegeVor, liesNetzplan, MAX_NETZPLAN } from "../zustand/netzplan.ts";
 import { modulVon, useStore } from "../zustand/store.ts";
 
 const Feld = ({
@@ -90,6 +91,62 @@ function Eingabe({ feld, a }: { feld: Profilfeld; a: Assessment }) {
   );
 }
 
+function NetzplanWahl({ a }: { a: Assessment }) {
+  const { aendere, melde } = useStore();
+  const lies = async (datei: File) => {
+    if (datei.size > MAX_NETZPLAN) {
+      melde("Die Datei ist zu groß für einen Netzplan.");
+      return;
+    }
+    const plan = liesNetzplan(await datei.text());
+    if (!plan.ok) {
+      melde(plan.grund);
+      return;
+    }
+    const { profil, uebernommen, behalten } = belegeVor(
+      modulVon(a).profil,
+      a.profil,
+      plan.werte,
+    );
+    aendere({ profil });
+    melde(
+      [
+        uebernommen.length
+          ? `Aus dem Netzplan „${plan.name}“ übernommen: ${uebernommen.join(", ")}. Bitte prüfe die Angaben.`
+          : `Aus dem Netzplan „${plan.name}“ gab es nichts zu übernehmen.`,
+        ...(behalten.length
+          ? [
+              `Der Plan weicht hier ab, deine Angabe bleibt: ${behalten.join(", ")}.`,
+            ]
+          : []),
+      ].join(" "),
+    );
+  };
+  return (
+    <section className="karte netzplan" aria-labelledby="netzplan">
+      <div>
+        <h2 id="netzplan">Netzplan aus dem TI Visualizer</h2>
+        <p className="leise">
+          Füllt leere Felder im Profil aus. Der Plan bleibt auf diesem Gerät und
+          wird nicht gespeichert.
+        </p>
+      </div>
+      <label className="knopf dateiwahl">
+        Netzplan einlesen
+        <input
+          type="file"
+          accept=".json,application/json"
+          onChange={(ev) => {
+            const datei = ev.target.files?.[0];
+            ev.target.value = "";
+            if (datei) void lies(datei);
+          }}
+        />
+      </label>
+    </section>
+  );
+}
+
 export function Profil({ a }: { a: Assessment }) {
   const { aendere, zeige } = useStore();
   const { projektstart, go_live } = a.termine;
@@ -99,6 +156,7 @@ export function Profil({ a }: { a: Assessment }) {
       <p className="leise einleitung">
         Das Profil wird nicht bewertet. Es bestimmt, welche Fragen erscheinen.
       </p>
+      <NetzplanWahl a={a} />
       <form
         className="karte formular"
         onSubmit={(ev) => {

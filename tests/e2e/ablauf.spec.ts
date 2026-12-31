@@ -69,6 +69,23 @@ test("vom Profil bis zum Report", async ({ page }) => {
   await expect(titel).toContainText("noch blockiert");
 });
 
+test("Netzplan belegt das Profil vor", async ({ page }) => {
+  await page
+    .getByRole("button", { name: /Prüfung beginnen.*TI-Gateway/ })
+    .click();
+  await page.getByLabel("Standorte").fill("3");
+  await page
+    .getByLabel("Netzplan einlesen")
+    .setInputFiles("tests/daten/mvz.tiv.json");
+  await expect(page.getByRole("alert")).toContainText("MVZ Musterstadt");
+  await expect(page.getByLabel("Einrichtung")).toHaveValue("mvz");
+  await expect(page.getByLabel("Heutiger TI-Zugang")).toHaveValue("kon");
+  await expect(page.getByLabel("Standorte")).toHaveValue("3");
+  await expect(page.getByRole("alert")).toContainText(
+    "deine Angabe bleibt: Standorte",
+  );
+});
+
 test("Datei speichern, löschen und wieder öffnen", async ({ page }) => {
   await page.getByRole("button", { name: "Beispiel ansehen" }).click();
   const [datei] = await Promise.all([

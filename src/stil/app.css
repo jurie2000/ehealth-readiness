@@ -245,6 +245,17 @@ ol {
   outline-offset: 2px;
 }
 
+.netzplan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  max-width: 900px;
+}
+.netzplan p {
+  margin: 0;
+}
 .formular {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
