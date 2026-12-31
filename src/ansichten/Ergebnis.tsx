@@ -3,6 +3,7 @@ import type { Aufgabe, Ergebnis as Bewertung } from "../engine/bewerten.ts";
 import { deutsch, tageZwischen } from "../engine/datum.ts";
 import { befund, fazit, ROLLE } from "../texte.ts";
 import { modulVon, useStore } from "../zustand/store.ts";
+import { SollplanWahl } from "./SollplanWahl.tsx";
 import { StatusZeichen, Tore } from "./teile.tsx";
 
 function Balken({ x, a, heute }: { x: Aufgabe; a: Assessment; heute: string }) {
@@ -116,6 +117,7 @@ export function Ergebnis({
           </>
         )}
       </section>
+      {a.modul === "ti-gateway" && <SollplanWahl a={a} />}
       <div className="knoepfe">
         <button
           className="knopf knopf--haupt"

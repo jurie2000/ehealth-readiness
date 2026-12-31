@@ -47,6 +47,8 @@ Danach öffnet <http://localhost:5173> die Anwendung. `pnpm build` erzeugt stati
 
 Im Profil liest „Netzplan einlesen“ eine `.tiv.json` aus dem [TI Visualizer](https://github.com/jurie2000/ti-visualizer) und füllt leere Felder aus, etwa TI-Zugang, Standorte und Kartenterminals. Was der Plan nicht eindeutig sagt, bleibt offen. Eigene Angaben bleiben stehen, und der Plan wird nicht gespeichert.
 
+Im Ergebnis des Moduls TI-Gateway macht „Ist-Plan wählen“ aus demselben Plan einen Soll-Plan, in dem ein TI-Gateway den Konnektor ersetzt. Umgebaut wird nur der Regelfall mit einem Konnektor am Internet-Router.
+
 ## Datenschutz
 
 Es gibt kein Backend und kein Tracking. Antworten liegen nur im Browser (IndexedDB) und in Dateien, die du selbst speicherst. Gib keine Patientendaten, Passwörter oder PINs ein.

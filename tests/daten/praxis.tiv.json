@@ -1,0 +1,140 @@
+{
+  "format": "ti-visualizer",
+  "schemaVersion": 1,
+  "exportedAt": "2026-12-31T10:00:00.000Z",
+  "catalogVersion": "1",
+  "topology": {
+    "name": "Praxis Test",
+    "description": "",
+    "simDate": "2026-12-31",
+    "nodes": [
+      {
+        "id": "sw",
+        "type": "switch",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "fault": false
+      },
+      {
+        "id": "kon",
+        "type": "kon",
+        "position": {
+          "x": 200,
+          "y": 0
+        },
+        "fault": false
+      },
+      {
+        "id": "rt",
+        "type": "router",
+        "position": {
+          "x": 400,
+          "y": 0
+        },
+        "fault": false
+      },
+      {
+        "id": "vpn",
+        "type": "vpn",
+        "position": {
+          "x": 600,
+          "y": 0
+        },
+        "fault": false
+      },
+      {
+        "id": "erp",
+        "type": "erp",
+        "position": {
+          "x": 800,
+          "y": 0
+        },
+        "fault": false
+      },
+      {
+        "id": "cl",
+        "type": "cardlink",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "fault": false
+      }
+    ],
+    "edges": [
+      {
+        "id": "a",
+        "ends": [
+          {
+            "node": "sw",
+            "port": "p1"
+          },
+          {
+            "node": "kon",
+            "port": "lan"
+          }
+        ],
+        "fault": false
+      },
+      {
+        "id": "b",
+        "ends": [
+          {
+            "node": "cl",
+            "port": "wan"
+          },
+          {
+            "node": "kon",
+            "port": "lan"
+          }
+        ],
+        "fault": false
+      },
+      {
+        "id": "c",
+        "ends": [
+          {
+            "node": "kon",
+            "port": "wan"
+          },
+          {
+            "node": "rt",
+            "port": "lan1"
+          }
+        ],
+        "fault": false
+      },
+      {
+        "id": "d",
+        "ends": [
+          {
+            "node": "kon",
+            "port": "vpn"
+          },
+          {
+            "node": "vpn",
+            "port": "zugang"
+          }
+        ],
+        "fault": false
+      },
+      {
+        "id": "e",
+        "ends": [
+          {
+            "node": "vpn",
+            "port": "zentral"
+          },
+          {
+            "node": "erp",
+            "port": "ti"
+          }
+        ],
+        "fault": false
+      }
+    ],
+    "zones": []
+  }
+}

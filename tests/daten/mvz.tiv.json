@@ -15,7 +15,7 @@
           "x": 50,
           "y": 50
         },
-        "fault": null,
+        "fault": false,
         "label": "Muster-PVS 5.1"
       },
       {
@@ -25,7 +25,7 @@
           "x": 50,
           "y": 150
         },
-        "fault": null
+        "fault": false
       },
       {
         "id": "kt1",
@@ -34,7 +34,7 @@
           "x": 100,
           "y": 50
         },
-        "fault": null,
+        "fault": false,
         "cards": [
           {
             "kind": "smcb",
@@ -54,7 +54,7 @@
           "x": 700,
           "y": 50
         },
-        "fault": null,
+        "fault": false,
         "cards": [
           {
             "kind": "smcb",
@@ -70,7 +70,7 @@
           "x": 200,
           "y": 50
         },
-        "fault": null
+        "fault": false
       },
       {
         "id": "kim",
@@ -79,7 +79,7 @@
           "x": 250,
           "y": 50
         },
-        "fault": null
+        "fault": false
       },
       {
         "id": "erp",
@@ -88,7 +88,7 @@
           "x": 2000,
           "y": 50
         },
-        "fault": null
+        "fault": false
       }
     ],
     "edges": [
@@ -104,7 +104,7 @@
             "port": "host"
           }
         ],
-        "fault": null
+        "fault": false
       }
     ],
     "zones": [

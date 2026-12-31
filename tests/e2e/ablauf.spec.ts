@@ -86,6 +86,19 @@ test("Netzplan belegt das Profil vor", async ({ page }) => {
   );
 });
 
+test("Soll-Plan aus dem Netzplan", async ({ page }) => {
+  await page.getByRole("button", { name: "Beispiel ansehen" }).click();
+  await schritt(page, "Ergebnis").click();
+  const [datei] = await Promise.all([
+    page.waitForEvent("download"),
+    page
+      .getByLabel("Ist-Plan wählen")
+      .setInputFiles("tests/daten/praxis.tiv.json"),
+  ]);
+  expect(datei.suggestedFilename()).toContain("-soll.tiv.json");
+  expect(readFileSync(await datei.path(), "utf8")).toContain('"gateway"');
+});
+
 test("Datei speichern, löschen und wieder öffnen", async ({ page }) => {
   await page.getByRole("button", { name: "Beispiel ansehen" }).click();
   const [datei] = await Promise.all([
