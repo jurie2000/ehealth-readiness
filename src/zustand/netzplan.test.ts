@@ -103,6 +103,14 @@ describe("belegeVor", () => {
     expect(r.uebernommen).toHaveLength(4);
   });
 
+  test("kennt Reha-Kliniken nur dort, wo das Modul sie kennt", () => {
+    const reha = { einrichtung: "reha" };
+    expect(belegeVor(felder("fhir-isik"), {}, reha).profil).toEqual(reha);
+    expect(belegeVor(felder("ti-gateway"), {}, reha).profil).toEqual({
+      einrichtung: "klinik",
+    });
+  });
+
   test("übernimmt keine Werte, die das Modul nicht kennt", () => {
     const r = belegeVor(
       felder("ti-gateway"),

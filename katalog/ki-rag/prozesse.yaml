@@ -1,0 +1,129 @@
+- id: P1
+  frage: "Gibt es ein Testset mit typischen Fragen und erwarteten Antworten?"
+  hilfe: "Es enthält auch Fragen, auf die die KI mit „Dazu finde ich nichts“ antworten soll."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Vorhanden, mit Zielwerten"
+    nein: "Nicht vorhanden"
+    teilweise: "Vorhanden, ohne Zielwerte"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Mindestens 50 Fragen aus dem Alltag sammeln, Antworten fachlich festlegen und Ziele für die Trefferquote vereinbaren."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: P2
+  frage: "Prüft eine Fachkraft jedes Ergebnis, bevor es wirkt?"
+  hilfe: "Das gilt für Arztbriefe, Befunde und jede Empfehlung zur Behandlung."
+  antworten: [ja, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Freigabe durch eine Fachkraft als festen Schritt einbauen und dokumentieren."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zu künstlicher Intelligenz",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/kuenstliche-intelligenz",
+      }
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe Künstliche Intelligenz und Datenschutz",
+        url: "https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P3
+  frage: "Wird nach jedem Wechsel von Modell oder Dokumenten erneut getestet?"
+  hilfe: "Anbieter ändern Modelle auch ohne Ankündigung."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Immer"
+    nein: "Nein"
+    teilweise: "Gelegentlich"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Modellversion festhalten, soweit möglich, und das Testset nach jeder Änderung ausführen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: P4
+  frage: "Können Nutzende falsche Antworten melden, und wertet sie jemand aus?"
+  hilfe: "Ohne Rückmeldung bleiben Fehler unsichtbar."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Meldung und Auswertung"
+    nein: "Nein"
+    teilweise: "Meldung ohne Auswertung"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Meldeknopf oder Postfach einrichten und eine zuständige Person benennen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: P5
+  frage: "Wissen Patienten, dass KI eingesetzt wird?"
+  hilfe: "Bei Chat und Telefon muss erkennbar sein, dass keine Person antwortet. Bei medizinischer KI gehört der Einsatz in die Aufklärung."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Überall informiert"
+    nein: "Nein"
+    teilweise: "Nur teilweise"
+  sichtbar_wenn: { profil: nutzung, ist: [doku, klinisch, patienten] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Information für Patienten formulieren und an Empfang, Telefon und Website einbauen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zu künstlicher Intelligenz",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/kuenstliche-intelligenz",
+      }
+    - {
+        typ: web,
+        titel: "Fristen der KI-Verordnung nach dem Digital Omnibus",
+        url: "https://itmr-legal.de/blog/digitaler-omnibus-in-kraft",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P6
+  frage: "Erkennt der Patientenkontakt Notfälle und übergibt an einen Menschen?"
+  hilfe: "Beispiel: Ein Anrufer schildert Brustschmerzen."
+  antworten: [ja, nein, weiss_nicht]
+  sichtbar_wenn: { profil: nutzung, ist: [patienten] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Notfallwörter und Übergabe festlegen und vor dem Start mit Testanrufen prüfen."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31

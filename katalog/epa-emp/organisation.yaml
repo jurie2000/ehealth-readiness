@@ -1,0 +1,99 @@
+- id: O1
+  frage: "Ist das Team zu ePA und Medikationsplan geschult?"
+  hilfe: "Auch Vertretungen und neue Mitarbeitende brauchen eine Einweisung."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Alle geschult"
+    nein: "Niemand"
+    teilweise: "Ein Teil geschult"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Kurze Schulung an der eigenen Software planen und dokumentieren."
+    verantwortlich: kunde
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum elektronischen Medikationsplan",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte/elektronischer-medikationsplan",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: O2
+  frage: "Ist geklärt, wie die Leistungen abgerechnet werden?"
+  hilfe: "Die Vergütung für das Befüllen der ePA läuft zum 31.12.2026 aus. Für den Medikationsplan gelten eigene Ziffern."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Geklärt und hinterlegt"
+    nein: "Nicht geklärt"
+    teilweise: "Teilweise geklärt"
+  sichtbar_wenn: { profil: einrichtung, ist: [praxis, mvz] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Aktuelle Ziffern mit der KV oder dem Berater klären und in der Software hinterlegen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum elektronischen Medikationsplan",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte/elektronischer-medikationsplan",
+      }
+    - {
+        typ: web,
+        titel: "KBV zur elektronischen Patientenakte",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O3
+  frage: "Ist geprüft, dass keine Kürzung der TI-Pauschale droht?"
+  hilfe: "Fehlt der Nachweis für eine Anwendung, wird die Pauschale um die Hälfte gekürzt. Fehlen mehrere, entfällt sie."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Alle Nachweise vorhanden"
+    nein: "Nachweise fehlen"
+    teilweise: "Ein Nachweis unsicher"
+  sichtbar_wenn: { profil: einrichtung, ist: [praxis, mvz] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Nachweise je Anwendung in der Abrechnung prüfen und fehlende Module beschaffen."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zur elektronischen Patientenakte",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O4
+  frage: "Gibt es eine verantwortliche Person für ePA und Medikationsplan?"
+  hilfe: "Sie sammelt Probleme und hält Kontakt zum Softwarehersteller."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Benannt, mit Vertretung"
+    nein: "Niemand"
+    teilweise: "Ohne Vertretung"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: gelb, tor: projektstart }
+  massnahme:
+    text: "Person und Vertretung benennen."
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31

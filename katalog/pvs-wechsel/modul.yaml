@@ -1,0 +1,46 @@
+id: pvs-wechsel
+titel: "PVS-Wechsel und Cloud-PVS"
+version: 0.1.0
+beschreibung: "Prüft Auswahl, Datenübernahme, Cloud-Pflichten und Umstellungstag vor einem Wechsel der Praxissoftware."
+profil:
+  - id: einrichtung
+    frage: "Einrichtung"
+    typ: auswahl
+    optionen:
+      - { wert: "praxis", text: "Arztpraxis" }
+      - { wert: "mvz", text: "MVZ" }
+      - { wert: "andere", text: "Andere Einrichtung" }
+  - id: standorte
+    frage: "Standorte"
+    typ: zahl
+  - id: kartenterminals
+    frage: "Kartenterminals insgesamt"
+    typ: zahl
+  - id: ti_zugang
+    frage: "Heutiger TI-Zugang"
+    typ: auswahl
+    optionen:
+      - { wert: "kon", text: "Konnektor in der Einrichtung" }
+      - { wert: "kon_gehostet", text: "Konnektor im Rechenzentrum" }
+      - { wert: "gateway", text: "TI-Gateway" }
+      - { wert: "keiner", text: "Noch kein TI-Zugang" }
+  - id: pvs_name
+    frage: "Bisheriges PVS mit Version"
+    typ: text
+  - id: pvs_betrieb
+    frage: "Betrieb des neuen PVS"
+    typ: auswahl
+    optionen:
+      - { wert: "lokal", text: "Lokal" }
+      - { wert: "cloud", text: "Cloud" }
+  - id: geraete
+    frage: "Sind Medizingeräte an das PVS angebunden?"
+    typ: auswahl
+    optionen:
+      - { wert: "ja", text: "Ja" }
+      - { wert: "nein", text: "Nein" }
+bereiche:
+  - { id: technik, titel: "Daten und Technik", kurz: Technik }
+  - { id: sicherheit, titel: "Sicherheit und Cloud", kurz: Sicherheit }
+  - { id: prozesse, titel: "Abläufe und Umstellung", kurz: Prozesse }
+  - { id: organisation, titel: "Verträge und Planung", kurz: Organisation }

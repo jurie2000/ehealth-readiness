@@ -32,5 +32,5 @@ Der späteste Beginn einer Maßnahme ist der Termin des Tors minus Vorlauf in Ka
 
 ## Nächste Schritte
 
-1. Weitere Module in dieser Reihenfolge: IT-Sicherheit (NIS-2 und § 390 SGB V), KI und RAG im regulierten Umfeld, ePA und elektronischer Medikationsplan, PVS-Wechsel und Cloud-PVS
+1. Fachliche und rechtliche Abnahme der Kataloge, Vorläufe mit abgeschlossenen Projekten abgleichen
 2. Soll-Plan für den [TI Visualizer](https://github.com/jurie2000/ti-visualizer) ausgeben. Das Einlesen eines Netzplans gibt es bereits.

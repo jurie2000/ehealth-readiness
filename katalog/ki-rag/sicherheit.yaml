@@ -1,0 +1,168 @@
+- id: S1
+  frage: "Gelten die Zugriffsrechte der Quellsysteme auch in der KI-Suche?"
+  hilfe: "Sonst findet eine Person über die KI Inhalte, die sie im Ursprungssystem nicht sehen darf."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Übernommen und getestet"
+    nein: "Alle sehen alles"
+    teilweise: "Übernommen, aber nicht getestet"
+  sichtbar_wenn: { profil: rag, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Rechte je Dokument in die Suche übernehmen und mit Testkonten verschiedener Rollen prüfen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe zu KI-Systemen mit RAG",
+        url: "https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/publikationen/DSK/orientierungshilfen/2025-DSK-OH_RAG.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S2
+  frage: "Verschwinden gelöschte oder berichtigte Dokumente auch aus dem Suchindex?"
+  hilfe: "Der Index in der Vektordatenbank ist eine eigene Kopie der Inhalte."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Automatisch und getestet"
+    nein: "Nein"
+    teilweise: "Nur von Hand"
+  sichtbar_wenn: { profil: rag, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Löschung und Berichtigung automatisch an den Index weitergeben und mit einem Testdokument nachweisen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe zu KI-Systemen mit RAG",
+        url: "https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/publikationen/DSK/orientierungshilfen/2025-DSK-OH_RAG.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S3
+  frage: "Ist ausgeschlossen, dass der Anbieter Eingaben zum Training nutzt?"
+  hilfe: "Prüfe Vertrag und Einstellungen. Kostenlose Zugänge nutzen Eingaben oft weiter."
+  antworten: [ja, nein, weiss_nicht]
+  sichtbar_wenn: { profil: ki_betrieb, ist: [cloud] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Training vertraglich ausschließen, Einstellung prüfen und private Zugänge untersagen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe Künstliche Intelligenz und Datenschutz",
+        url: "https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S4
+  frage: "Hat der Cloud-Anbieter ein C5-Testat Typ 2 und einen zulässigen Verarbeitungsort?"
+  hilfe: "Die Pflicht greift bei Gesundheits- und Sozialdaten. Für neue Systeme reicht in den ersten 18 Monaten Typ 1."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Beides liegt vor"
+    nein: "Nein"
+    teilweise: "Typ 1 mit gültiger Übergangsregel"
+  sichtbar_wenn: { profil: ki_betrieb, ist: [cloud] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "C5-Prüfbericht und Verarbeitungsorte beim Anbieter anfordern oder auf eigenen Betrieb wechseln."
+    verantwortlich: kunde
+    vorlauf_tage: 60
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 393 SGB V",
+        url: "https://www.gesetze-im-internet.de/sgb_5/__393.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S5
+  frage: "Werden nur die Patientendaten verarbeitet, die der Zweck braucht?"
+  hilfe: "Oft reicht ein Text ohne Namen, Geburtsdatum und Versichertennummer."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Auf das Nötige begrenzt"
+    nein: "Vollständige Akten ohne Prüfung"
+    teilweise: "Teilweise begrenzt"
+  sichtbar_wenn: { profil: patientendaten, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Benötigte Datenfelder festlegen und den Rest vor der Verarbeitung entfernen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe zu KI-Systemen mit RAG",
+        url: "https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/publikationen/DSK/orientierungshilfen/2025-DSK-OH_RAG.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S6
+  frage: "Ist die KI gegen manipulierte Dokumente und Eingaben geprüft?"
+  hilfe: "Versteckte Anweisungen in einem Dokument können die Antwort verändern."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Getestet"
+    nein: "Nicht geprüft"
+    teilweise: "Bekannt, aber nicht getestet"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Tests mit manipulierten Dokumenten durchführen und Aktionen der KI ohne Freigabe sperren."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe zu KI-Systemen mit RAG",
+        url: "https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/publikationen/DSK/orientierungshilfen/2025-DSK-OH_RAG.pdf",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: S7
+  frage: "Nutzen alle dienstliche Zugänge statt privater KI-Konten?"
+  hilfe: "Private Konten liegen außerhalb von Vertrag, Rechten und Protokollen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Ja, mit klarer Regel"
+    nein: "Private Konten werden genutzt"
+    teilweise: "Dienstliche Zugänge, aber keine Regel"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Dienstliche Zugänge bereitstellen und die Nutzung privater Konten in einer Regel untersagen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe Künstliche Intelligenz und Datenschutz",
+        url: "https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf",
+      }
+  geprueft_am: 2026-12-31

@@ -17,7 +17,11 @@ const ersetze = (datei: string, alt: string, neu: string) => {
 
 it("liefert die Module mit ihren Fragen", () => {
   expect(katalog.map((m) => [m.id, m.fragen.length])).toEqual([
+    ["epa-emp", 22],
     ["fhir-isik", 35],
+    ["it-sicherheit", 30],
+    ["ki-rag", 28],
+    ["pvs-wechsel", 26],
     ["ti-gateway", 34],
     ["ti-popp-vsdm", 30],
   ]);

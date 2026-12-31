@@ -1,0 +1,247 @@
+- id: O1
+  frage: "Ist schriftlich geprüft, ob die Einrichtung unter NIS-2 fällt?"
+  hilfe: "Entscheidend sind Beschäftigte, Umsatz und Bilanzsumme. Verbundene Unternehmen können mitzählen."
+  antworten: [ja, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Geprüft und dokumentiert"
+    nein: "Nicht geprüft"
+  sichtbar_wenn: { profil: beschaeftigte, ist: [ab50] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Betroffenheit mit Rechtsberatung oder BSI-Prüfhilfe klären und das Ergebnis dokumentieren."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "BSIG, Volltext mit §§ 28, 32 und 33",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/BJNR12D0B0025.html",
+      }
+    - {
+        typ: web,
+        titel: "KBV-Praxisinfo zu NIS-2",
+        url: "https://www.kbv.de/documents/infothek/publikationen/praxisinfo/praxisinfo-it-sicherheit-nis-2.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O2
+  frage: "Ist die Einrichtung beim BSI registriert?"
+  hilfe: "Die Frist beträgt drei Monate, sobald eine Einrichtung betroffen ist."
+  antworten: [ja, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Registriert oder nachweislich nicht betroffen"
+    nein: "Nicht registriert"
+  sichtbar_wenn: { profil: beschaeftigte, ist: [ab50] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Registrierung beim BSI sofort nachholen und Kontaktdaten aktuell halten."
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "BSIG, Volltext mit §§ 28, 32 und 33",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/BJNR12D0B0025.html",
+      }
+    - {
+        typ: web,
+        titel: "KBV-Praxisinfo zu NIS-2",
+        url: "https://www.kbv.de/documents/infothek/publikationen/praxisinfo/praxisinfo-it-sicherheit-nis-2.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O3
+  frage: "Hat die Leitung die Maßnahmen beschlossen und an einer Schulung teilgenommen?"
+  hilfe: "Die Leitung muss die Umsetzung überwachen und kann bei Pflichtverletzung haften."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Beides"
+    nein: "Nein"
+    teilweise: "Eines von beiden"
+  sichtbar_wenn: { profil: beschaeftigte, ist: [ab50] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Maßnahmen beschließen, Überwachung regeln und eine Schulung der Leitung buchen."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 38 BSIG",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/__38.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O4
+  frage: "Liegt eine aktuelle Risikoanalyse mit Maßnahmen vor?"
+  hilfe: "Sie nennt die wichtigsten Systeme, mögliche Schäden und die gewählten Maßnahmen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Aktuell, mit Maßnahmen"
+    nein: "Nicht vorhanden"
+    teilweise: "Vorhanden, aber veraltet"
+  sichtbar_wenn: { profil: beschaeftigte, ist: [ab50] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Risikoanalyse für die wichtigsten Systeme erstellen und Maßnahmen mit Termin festhalten."
+    verantwortlich: consultant
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 30 BSIG",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/__30.html",
+      }
+    - {
+        typ: web,
+        titel: "§ 391 SGB V",
+        url: "https://www.gesetze-im-internet.de/sgb_5/__391.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O5
+  frage: "Sind die Anlagen der KBV-Richtlinie passend zur Praxisgröße umgesetzt?"
+  hilfe: "Anlagen 1 und 5 gelten für alle. Ab 6 Personen kommt Anlage 2 hinzu, über 20 Personen Anlage 3, bei Großgeräten Anlage 4."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Geprüft und umgesetzt"
+    nein: "Nicht geprüft"
+    teilweise: "Teilweise umgesetzt"
+  sichtbar_wenn: { profil: einrichtung, ist: [praxis, mvz] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Anlagen als Checkliste durchgehen und offene Punkte mit Termin versehen."
+    verantwortlich: consultant
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+    - {
+        typ: web,
+        titel: "§ 390 SGB V",
+        url: "https://www.gesetze-im-internet.de/sgb_5/__390.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O6
+  frage: "Erfüllt die Klinik die Pflichten aus § 391 SGB V, etwa über den B3S?"
+  hilfe: "Die Pflicht gilt für alle Krankenhäuser, auch unterhalb der KRITIS-Schwelle."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Umgesetzt und nachweisbar"
+    nein: "Nicht begonnen"
+    teilweise: "In Umsetzung"
+  sichtbar_wenn: { profil: einrichtung, ist: [klinik] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Abgleich mit dem branchenspezifischen Sicherheitsstandard durchführen und Lücken einplanen."
+    verantwortlich: kunde
+    vorlauf_tage: 90
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 391 SGB V",
+        url: "https://www.gesetze-im-internet.de/sgb_5/__391.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O7
+  frage: "Sind Dienstleister vertraglich zu Sicherheit, Meldung und Vertraulichkeit verpflichtet?"
+  hilfe: "Dazu gehören IT-Dienstleister, Softwarehersteller und Wartungsfirmen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Alle Verträge geprüft"
+    nein: "Nicht geprüft"
+    teilweise: "Ein Teil geprüft"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Verträge prüfen und um Auftragsverarbeitung, Vertraulichkeit und Meldefristen ergänzen."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 30 BSIG",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/__30.html",
+      }
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O8
+  frage: "Werden neue Mitarbeitende eingewiesen und alle regelmäßig geschult?"
+  hilfe: "Kurze Einheiten im Alltag wirken besser als eine lange Schulung im Jahr."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Beides mit Nachweis"
+    nein: "Nein"
+    teilweise: "Nur eines von beiden"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Einweisung in den Einarbeitungsplan aufnehmen und jährliche Schulungen planen."
+    verantwortlich: kunde
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+    - {
+        typ: web,
+        titel: "§ 391 SGB V",
+        url: "https://www.gesetze-im-internet.de/sgb_5/__391.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O9
+  frage: "Ist eine Person für IT-Sicherheit benannt, mit Vertretung?"
+  hilfe: "Die Aufgabe kann auch ein Dienstleister übernehmen. Die Verantwortung bleibt bei der Leitung."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Benannt, mit Vertretung"
+    nein: "Niemand benannt"
+    teilweise: "Benannt, ohne Vertretung"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Person und Vertretung schriftlich benennen und Zeit für die Aufgabe einplanen."
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+  geprueft_am: 2026-12-31

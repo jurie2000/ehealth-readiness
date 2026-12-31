@@ -1,0 +1,204 @@
+- id: T1
+  frage: "Schützt eine aktuelle Firewall den Übergang ins Internet?"
+  hilfe: "Ein einfacher Router ohne gepflegte Regeln reicht nicht."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Aktuell und gepflegt"
+    nein: "Keine Firewall"
+    teilweise: "Vorhanden, aber Regeln oder Updates unklar"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Firewall einrichten, Regeln dokumentieren und eine zuständige Person für Updates benennen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T2
+  frage: "Gibt es einen aktuellen Netzplan mit allen Geräten?"
+  hilfe: "Einen Plan aus dem TI Visualizer kannst du als Grundlage nutzen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Vollständig und aktuell"
+    nein: "Nicht vorhanden"
+    teilweise: "Vorhanden, aber veraltet"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Netzplan erstellen und bei jeder Änderung anpassen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T3
+  frage: "Werden Sicherheitsupdates auf allen Geräten zeitnah installiert?"
+  hilfe: "Dazu gehören auch Router, Drucker, Server und die Komponenten der TI."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Auf allen Geräten, mit Zuständigkeit"
+    nein: "Nicht geregelt"
+    teilweise: "Nur auf einem Teil"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Zuständigkeit und Rhythmus für Updates festlegen und offene Updates nachholen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+    - {
+        typ: web,
+        titel: "§ 30 BSIG",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/__30.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T4
+  frage: "Sind Geräte ohne Sicherheitsupdates abgelöst oder vom übrigen Netz getrennt?"
+  hilfe: "Oft betrifft das alte Rechner an Medizingeräten."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Keine vorhanden oder getrennt"
+    nein: "Nicht geprüft oder ungeschützt im Netz"
+    teilweise: "Erkannt, aber noch im gemeinsamen Netz"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Geräte ohne Updates auflisten, ersetzen oder in ein getrenntes Netz verschieben."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T5
+  frage: "Läuft auf allen Endgeräten ein aktueller Virenschutz?"
+  hilfe: "Er sollte Funde an eine zuständige Person melden."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Auf allen Geräten, mit Meldung"
+    nein: "Nein"
+    teilweise: "Nicht auf allen oder ohne Meldung"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Virenschutz auf allen Endgeräten einrichten und Meldungen an eine zuständige Person leiten."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T6
+  frage: "Ist das Netz in Bereiche getrennt, etwa Patientendaten, Verwaltung und Gäste?"
+  hilfe: "Die KBV-Richtlinie verlangt das von Großpraxen, für kleinere Häuser ist es empfehlenswert."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Getrennt"
+    nein: "Alles in einem Netz"
+    teilweise: "Nur das Gäste-WLAN ist getrennt"
+  sichtbar_wenn: { profil: it_personen, ist: [mittel, gross] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Netz in getrennte Bereiche aufteilen und nur notwendige Verbindungen erlauben."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T7
+  frage: "Sind Großgeräte in einem eigenen Netzbereich und Standardpasswörter geändert?"
+  hilfe: "Das gilt besonders für Geräte, die der Hersteller aus der Ferne wartet."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Beides umgesetzt"
+    nein: "Nein"
+    teilweise: "Eines von beiden"
+  sichtbar_wenn: { profil: grossgeraete, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Großgeräte in ein eigenes Netzsegment legen, Standardpasswörter ändern und ungenutzte Zugänge abschalten."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T8
+  frage: "Meldet eine zentrale Stelle auffällige Ereignisse im Netz?"
+  hilfe: "Ohne Meldung bleibt ein Angriff oft wochenlang unbemerkt."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Zentral mit Alarm"
+    nein: "Nein"
+    teilweise: "Protokolle ohne Alarm"
+  sichtbar_wenn: { profil: it_personen, ist: [mittel, gross] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Protokolle zentral sammeln und Alarme für kritische Ereignisse einrichten."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+    - {
+        typ: web,
+        titel: "§ 30 BSIG",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/__30.html",
+      }
+  geprueft_am: 2026-12-31

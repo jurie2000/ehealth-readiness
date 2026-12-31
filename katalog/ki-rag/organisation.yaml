@@ -1,0 +1,221 @@
+- id: O1
+  frage: "Sind Zweck und Rolle der Einrichtung schriftlich festgelegt?"
+  hilfe: "Wer eine KI nur einsetzt, ist Betreiber. Wer sie selbst entwickelt oder unter eigenem Namen anbietet, kann Anbieter mit mehr Pflichten sein."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Zweck und Rolle"
+    nein: "Nein"
+    teilweise: "Nur der Zweck"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Zweck in einem Satz festhalten und die Rolle nach der KI-Verordnung prüfen lassen."
+    verantwortlich: consultant
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KI-Verordnung und Medizinprodukte",
+        url: "https://www.johner-institut.de/blog/regulatory-affairs/ai-act-eu-ki-verordnung/",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O2
+  frage: "Ist geprüft, ob die KI ein Medizinprodukt oder ein Hochrisiko-System ist?"
+  hilfe: "Pflichten für Hochrisiko-Systeme gelten je nach Art ab dem 02.12.2027, für Produkte wie Medizinprodukte ab dem 02.08.2028."
+  antworten: [ja, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Einstufung mit Hersteller und Rechtsberatung klären und schriftlich ablegen."
+    verantwortlich: consultant
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "Verordnung (EU) 2026/1744 zur Änderung der KI-Verordnung",
+        url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/deu/pdf",
+      }
+    - {
+        typ: web,
+        titel: "Fristen der KI-Verordnung nach dem Digital Omnibus",
+        url: "https://itmr-legal.de/blog/digitaler-omnibus-in-kraft",
+      }
+    - {
+        typ: web,
+        titel: "KI-Verordnung und Medizinprodukte",
+        url: "https://www.johner-institut.de/blog/regulatory-affairs/ai-act-eu-ki-verordnung/",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O3
+  frage: "Hat die KI für Diagnose oder Therapie eine Zulassung als Medizinprodukt?"
+  hilfe: "Allgemeine Chatprogramme sind keine Medizinprodukte."
+  antworten: [ja, nein, weiss_nicht]
+  sichtbar_wenn: { profil: nutzung, ist: [klinisch] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "CE-Kennzeichnung und Zweckbestimmung vom Hersteller anfordern. Ohne Nachweis nicht einsetzen."
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zu künstlicher Intelligenz",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/kuenstliche-intelligenz",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O4
+  frage: "Gibt es eine geprüfte Rechtsgrundlage für die Patientendaten?"
+  hilfe: "Das gilt auch für die Kopie in der Vektordatenbank, nicht nur für das Original."
+  antworten: [ja, nein, weiss_nicht]
+  sichtbar_wenn: { profil: patientendaten, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Rechtsgrundlage je Verarbeitungsschritt mit der Datenschutzstelle festhalten."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe zu KI-Systemen mit RAG",
+        url: "https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/publikationen/DSK/orientierungshilfen/2025-DSK-OH_RAG.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O5
+  frage: "Liegt eine Datenschutz-Folgenabschätzung vor?"
+  hilfe: "Bei KI mit Gesundheitsdaten ist sie laut Datenschutzkonferenz vielfach erforderlich."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Liegt vor oder Verzicht ist begründet"
+    nein: "Nein"
+    teilweise: "In Arbeit"
+  sichtbar_wenn: { profil: patientendaten, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Bedarf prüfen und die Folgenabschätzung mit Angaben des Anbieters erstellen."
+    verantwortlich: kunde
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe Künstliche Intelligenz und Datenschutz",
+        url: "https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O6
+  frage: "Sind Auftragsverarbeitung und Schweigepflicht vertraglich geregelt?"
+  hilfe: "Wer als Dienstleister Patientendaten sehen kann, muss zur Verschwiegenheit verpflichtet sein."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Beides geregelt"
+    nein: "Nein"
+    teilweise: "Eines von beiden"
+  sichtbar_wenn: { profil: ki_betrieb, ist: [cloud] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Vertrag zur Auftragsverarbeitung und Verpflichtung zur Verschwiegenheit mit allen Anbietern abschließen."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe Künstliche Intelligenz und Datenschutz",
+        url: "https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: O7
+  frage: "Wird das Team im Umgang mit der KI geschult?"
+  hilfe: "Die KI-Verordnung verlangt weiterhin Maßnahmen zur Förderung der KI-Kompetenz."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Geschult und dokumentiert"
+    nein: "Nein"
+    teilweise: "Geplant"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Kurze Schulung zu Grenzen, typischen Fehlern und Datenschutz durchführen und dokumentieren."
+    verantwortlich: kunde
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "Verordnung (EU) 2026/1744 zur Änderung der KI-Verordnung",
+        url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/deu/pdf",
+      }
+    - {
+        typ: web,
+        titel: "KBV zu künstlicher Intelligenz",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/kuenstliche-intelligenz",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O8
+  frage: "Gibt es klare Regeln, was in die KI eingegeben werden darf?"
+  hilfe: "Eine Seite mit erlaubten und verbotenen Beispielen reicht."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Schriftlich und bekannt"
+    nein: "Nein"
+    teilweise: "Nur mündlich"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Regeln mit Beispielen schreiben, vom Team bestätigen lassen und die Personalvertretung früh einbeziehen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe Künstliche Intelligenz und Datenschutz",
+        url: "https://www.datenschutz-bayern.de/dsbk-ent/DSK_OH_KI_und_Datenschutz.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O9
+  frage: "Ist eine Person benannt, die KI freigeben und abschalten darf?"
+  hilfe: "Sie braucht fachlichen Einblick und die Befugnis, den Einsatz sofort zu stoppen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Benannt, mit Vertretung"
+    nein: "Niemand benannt"
+    teilweise: "Benannt, ohne Vertretung"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Verantwortliche Person und Vertretung benennen und den Weg zum Abschalten beschreiben."
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "Bundesnetzagentur zu Pflichten der Betreiber",
+        url: "https://www.bundesnetzagentur.de/DE/Fachthemen/Digitales/KI/17_Akteure_Pflichten/FAQinFAQ_Betreiber/faqinfaq_table_Hochrisiko_KI.html",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31

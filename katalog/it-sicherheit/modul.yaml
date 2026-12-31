@@ -1,0 +1,63 @@
+id: it-sicherheit
+titel: "IT-Sicherheit mit NIS-2 und § 390 SGB V"
+version: 0.1.0
+beschreibung: "Prüft die Pflichten aus NIS-2, der KBV-Richtlinie und § 391 SGB V und die wichtigsten Schutzmaßnahmen im Alltag."
+profil:
+  - id: einrichtung
+    frage: "Einrichtung"
+    typ: auswahl
+    optionen:
+      - { wert: "praxis", text: "Arztpraxis" }
+      - { wert: "mvz", text: "MVZ" }
+      - { wert: "klinik", text: "Klinik" }
+      - { wert: "apotheke", text: "Apotheke" }
+      - { wert: "andere", text: "Andere Einrichtung" }
+  - id: standorte
+    frage: "Standorte"
+    typ: zahl
+  - id: beschaeftigte
+    frage: "Größe der Einrichtung"
+    typ: auswahl
+    optionen:
+      - {
+          wert: "unter50",
+          text: "Unter 50 Beschäftigte und höchstens 10 Mio. € Umsatz oder Bilanzsumme",
+        }
+      - {
+          wert: "ab50",
+          text: "Ab 50 Beschäftigten oder über 10 Mio. € Umsatz und Bilanzsumme",
+        }
+  - id: it_personen
+    frage: "Personen, die ständig mit Patientendaten am Rechner arbeiten"
+    typ: auswahl
+    optionen:
+      - { wert: "klein", text: "Bis 5" }
+      - { wert: "mittel", text: "6 bis 20" }
+      - { wert: "gross", text: "Mehr als 20" }
+  - id: cloud
+    frage: "Liegen Patientendaten in einer Cloud?"
+    typ: auswahl
+    optionen:
+      - { wert: "ja", text: "Ja" }
+      - { wert: "nein", text: "Nein" }
+  - id: mobil
+    frage: "Dienstliche Smartphones oder Tablets"
+    typ: auswahl
+    optionen:
+      - { wert: "ja", text: "Ja" }
+      - { wert: "nein", text: "Nein" }
+  - id: grossgeraete
+    frage: "Medizinische Großgeräte, etwa CT, MRT oder Laborautomaten"
+    typ: auswahl
+    optionen:
+      - { wert: "ja", text: "Ja" }
+      - { wert: "nein", text: "Nein" }
+bereiche:
+  - { id: technik, titel: "Netz und Geräte", kurz: Technik }
+  - { id: sicherheit, titel: "Zugriff und Daten", kurz: Sicherheit }
+  - { id: prozesse, titel: "Abläufe im Notfall", kurz: Prozesse }
+  - {
+      id: organisation,
+      titel: "Pflichten und Verantwortung",
+      kurz: Organisation,
+    }

@@ -1,0 +1,180 @@
+- id: S1
+  frage: "Arbeitet jede Person mit einem eigenen Benutzerkonto und nur den nötigen Rechten?"
+  hilfe: "Gemeinsame Konten am Empfang verhindern, dass Zugriffe nachvollziehbar sind."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Eigene Konten mit passenden Rechten"
+    nein: "Alle nutzen dasselbe Konto"
+    teilweise: "Einzelne gemeinsame Konten oder zu viele Rechte"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Eigene Konten anlegen, Rechte nach Aufgabe vergeben und gemeinsame Konten abschalten."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S2
+  frage: "Sind Fernzugriffe und Administratorkonten mit einem zweiten Faktor geschützt?"
+  hilfe: "Zum Beispiel mit einer App oder einem Sicherheitsschlüssel."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Überall"
+    nein: "Nein"
+    teilweise: "Nur teilweise"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Zweiten Faktor für Fernzugriff, E-Mail und Administratorkonten einschalten."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 30 BSIG",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/__30.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S3
+  frage: "Öffnet ihr die Fernwartung nur bei Bedarf und seht, wer zugreift?"
+  hilfe: "Dauerhaft offene Zugänge von Dienstleistern sind ein häufiger Angriffsweg."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Freigabe je Sitzung mit Protokoll"
+    nein: "Dauerhaft offen oder unbekannt"
+    teilweise: "Teilweise dauerhaft offen"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Dauerzugänge schließen, Freigabe je Sitzung einführen und Zugriffe protokollieren."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: S4
+  frage: "Werden Zugänge am letzten Arbeitstag gesperrt und Schlüssel zurückgegeben?"
+  hilfe: "Dazu gehören auch Zugänge zu Portalen und gemeinsam bekannte Passwörter."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Mit Checkliste"
+    nein: "Nein"
+    teilweise: "Ohne feste Regel"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Checkliste für den Austritt anlegen und bestehende Konten auf ehemalige Mitarbeitende prüfen."
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S5
+  frage: "Sind mobile Geräte mit Code gesperrt, verschlüsselt und bei Verlust löschbar?"
+  hilfe: "Das gilt auch für private Geräte, wenn sie dienstlich genutzt werden."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Alle drei Punkte"
+    nein: "Nein"
+    teilweise: "Nur zum Teil"
+  sichtbar_wenn: { profil: mobil, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Geräte zentral verwalten oder einzeln absichern und den Ablauf bei Verlust festlegen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S6
+  frage: "Hat der Cloud-Anbieter ein aktuelles C5-Testat Typ 2?"
+  hilfe: "Für neue Systeme reicht in den ersten 18 Monaten Typ 1."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Typ 2 liegt vor"
+    nein: "Kein ausreichendes Testat"
+    teilweise: "Typ 1 mit gültiger Übergangsregel"
+  sichtbar_wenn: { profil: cloud, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "C5-Testat und Prüfbericht anfordern oder den Anbieter wechseln."
+    verantwortlich: kunde
+    vorlauf_tage: 60
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 393 SGB V",
+        url: "https://www.gesetze-im-internet.de/sgb_5/__393.html",
+      }
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S7
+  frage: "Erkennt das Team gefälschte E-Mails und weiß, wo es sie meldet?"
+  hilfe: "Viele Angriffe beginnen mit einem Anhang oder Link."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Geschult, Meldeweg bekannt"
+    nein: "Nein"
+    teilweise: "Geschult, aber kein Meldeweg"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Kurzschulung mit Beispielen durchführen und eine Meldestelle benennen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+    - {
+        typ: web,
+        titel: "§ 391 SGB V",
+        url: "https://www.gesetze-im-internet.de/sgb_5/__391.html",
+      }
+  geprueft_am: 2026-12-31

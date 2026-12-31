@@ -1,0 +1,202 @@
+- id: T1
+  frage: "Ist das neue PVS für die ePA KOB-zertifiziert?"
+  hilfe: "Nur zertifizierte Systeme dürfen für die Abrechnung genutzt werden. Es gibt befristete Übergangsregeln."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Zertifiziert für die geplante Version"
+    nein: "Nicht zertifiziert"
+    teilweise: "Zertifizierung läuft noch"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Zertifikat für die geplante Version in der Positivliste prüfen und schriftlich bestätigen lassen."
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "Positivliste der Konformitätsbewertung (KOB)",
+        url: "https://www.ina.gematik.de/kompetenzzentrum/wirkungsfelder-im-ueberblick/konformitaetsbewertung/positivliste-kob",
+      }
+    - {
+        typ: web,
+        titel: "KBV: Übergangsregeln ohne KOB-Zertifikat",
+        url: "https://www.kbv.de/praxis/tools-und-services/praxisnachrichten/2025/12-04/abrechnung-mit-praxissoftware-ohne-kob-zertifikat-kbv-verhindert-unfaire-haerten",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T2
+  frage: "Können altes und neues System die Archiv- und Wechselschnittstelle?"
+  hilfe: "Sie überträgt die Patientendaten in einem festen Format. Manche Daten wie Termine oder Bausteine werden nicht zwingend übernommen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Beide, mit geklärtem Umfang"
+    nein: "Nein oder unbekannt"
+    teilweise: "Nur ein Teil oder anderer Export"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Beide Hersteller zum Umfang von Export und Import schriftlich befragen."
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV: Fragen zur Archiv- und Wechselschnittstelle",
+        url: "https://update.kbv.de/ita-update/Vorquartale/ita_update_2024_Q2/371-Schnittstellen/PVS-Archivierungs-Wechsel-Schnittstelle/KBV_ITA_SIEX_FAQ_AWS.pdf",
+      }
+    - {
+        typ: web,
+        titel: "KBV zum PVS-Wechsel",
+        url: "https://www.kbv.de/praxis/digitalisierung/praxisverwaltungssystem/pvs-wechsel",
+      }
+    - {
+        typ: web,
+        titel: "§ 371 SGB V",
+        url: "https://www.gesetze-im-internet.de/sgb_5/__371.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T3
+  frage: "Wurde die Datenübernahme mit einem echten Export probeweise durchgeführt?"
+  hilfe: "Prüfen solltet ihr Stammdaten, Diagnosen, Medikation, Befunde und Anhänge an bekannten Fällen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Probe mit Stichprobe bestanden"
+    nein: "Keine Probe"
+    teilweise: "Probe mit offenen Punkten"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Probeimport durchführen, Stichproben prüfen und Lücken mit beiden Herstellern klären."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum PVS-Wechsel",
+        url: "https://www.kbv.de/praxis/digitalisierung/praxisverwaltungssystem/pvs-wechsel",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T4
+  frage: "Ist geklärt, welche Daten nicht übernommen werden und wie ihr weiter darauf zugreift?"
+  hilfe: "Aufbewahrungsfristen gelten auch für das alte System."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Zugriff ist gesichert"
+    nein: "Nicht geklärt"
+    teilweise: "Nur befristet gesichert"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Lesezugriff auf das Altsystem oder ein Archiv vertraglich sichern und testen."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum PVS-Wechsel",
+        url: "https://www.kbv.de/praxis/digitalisierung/praxisverwaltungssystem/pvs-wechsel",
+      }
+    - {
+        typ: web,
+        titel: "KBV: Fragen zur Archiv- und Wechselschnittstelle",
+        url: "https://update.kbv.de/ita-update/Vorquartale/ita_update_2024_Q2/371-Schnittstellen/PVS-Archivierungs-Wechsel-Schnittstelle/KBV_ITA_SIEX_FAQ_AWS.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T5
+  frage: "Arbeiten Konnektor oder TI-Gateway und Kartenterminals mit dem neuen PVS?"
+  hilfe: "Die Geräte funktionieren grundsätzlich mit jedem PVS, der Vertrag dahinter aber nicht immer."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Getestet"
+    nein: "Nein"
+    teilweise: "Geprüft, aber nicht getestet"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "TI-Komponenten testen und prüfen, ob der bisherige Hersteller Vertragspartner für den TI-Anschluss ist."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum PVS-Wechsel",
+        url: "https://www.kbv.de/praxis/digitalisierung/praxisverwaltungssystem/pvs-wechsel",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T6
+  frage: "Sind alle Medizingeräte mit dem neuen PVS verbunden und getestet?"
+  hilfe: "Typisch sind EKG, Ultraschall, Labor und Spirometrie."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Alle getestet"
+    nein: "Nicht geprüft"
+    teilweise: "Ein Teil offen"
+  sichtbar_wenn: { profil: geraete, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Geräteliste erstellen und jede Anbindung beim neuen Anbieter bestätigen und testen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 45
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: T7
+  frage: "Reicht die Internetverbindung, und gibt es einen Ersatzweg?"
+  hilfe: "Bei einem Cloud-PVS steht die Praxis ohne Internet still."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Ausreichend mit Ersatzweg"
+    nein: "Nicht geprüft"
+    teilweise: "Ausreichend ohne Ersatzweg"
+  sichtbar_wenn: { profil: pvs_betrieb, ist: [cloud] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Bandbreite messen und eine zweite Verbindung, etwa Mobilfunk, einrichten und testen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 30
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: T8
+  frage: "Funktionieren Drucker, Rezeptdruck und Kartenlesen aus der Cloud-Umgebung?"
+  hilfe: "Lokale Geräte brauchen oft ein eigenes Zusatzprogramm."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Getestet"
+    nein: "Nicht geprüft"
+    teilweise: "Teilweise"
+  sichtbar_wenn: { profil: pvs_betrieb, ist: [cloud] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Alle Geräte in einer Testumgebung prüfen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 21
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31

@@ -1,0 +1,129 @@
+- id: S1
+  frage: "Hat der Cloud-Anbieter ein aktuelles C5-Testat Typ 2?"
+  hilfe: "Für neue Systeme reicht in den ersten 18 Monaten Typ 1."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Typ 2 liegt vor"
+    nein: "Nein"
+    teilweise: "Typ 1 mit gültiger Übergangsregel"
+  sichtbar_wenn: { profil: pvs_betrieb, ist: [cloud] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "C5-Testat und Prüfbericht vor Vertragsschluss anfordern."
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 393 SGB V",
+        url: "https://www.gesetze-im-internet.de/sgb_5/__393.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S2
+  frage: "Werden die Daten an einem zulässigen Ort von einer Stelle mit Niederlassung im Inland verarbeitet?"
+  hilfe: "Zulässig sind Deutschland, die EU, gleichgestellte Staaten und Länder mit Angemessenheitsbeschluss."
+  antworten: [ja, nein, weiss_nicht]
+  sichtbar_wenn: { profil: pvs_betrieb, ist: [cloud] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Verarbeitungsorte und Niederlassung schriftlich bestätigen lassen."
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 393 SGB V",
+        url: "https://www.gesetze-im-internet.de/sgb_5/__393.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S3
+  frage: "Sind die Kundenkriterien aus dem C5-Prüfbericht bekannt und umgesetzt?"
+  hilfe: "Sie nennen, was die Praxis selbst tun muss, etwa Rechte und Anmeldung."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Umgesetzt"
+    nein: "Nicht bekannt"
+    teilweise: "Teilweise umgesetzt"
+  sichtbar_wenn: { profil: pvs_betrieb, ist: [cloud] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Kriterien aus dem Prüfbericht als Checkliste abarbeiten."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 393 SGB V",
+        url: "https://www.gesetze-im-internet.de/sgb_5/__393.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S4
+  frage: "Haben alle Nutzer eigene Konten mit zweitem Faktor?"
+  hilfe: "Besonders wichtig, wenn der Zugriff aus dem Internet möglich ist."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Alle"
+    nein: "Nein"
+    teilweise: "Ein Teil"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Konten und zweiten Faktor vor dem Start einrichten."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: S5
+  frage: "Ist ein Auftragsverarbeitungsvertrag mit dem neuen Anbieter geschlossen?"
+  hilfe: "Das gilt auch für Dienstleister, die nur beim Datenexport helfen."
+  antworten: [ja, nein, weiss_nicht]
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Vertrag zur Auftragsverarbeitung mit Unterauftragnehmern prüfen und unterschreiben."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum PVS-Wechsel",
+        url: "https://www.kbv.de/praxis/digitalisierung/praxisverwaltungssystem/pvs-wechsel",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S6
+  frage: "Gibt es eine eigene Sicherung oder einen Export, unabhängig vom Anbieter?"
+  hilfe: "So bleiben die Daten verfügbar, falls der Anbieter ausfällt."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Vorhanden und getestet"
+    nein: "Nein"
+    teilweise: "Zugesagt, nicht getestet"
+  sichtbar_wenn: { profil: pvs_betrieb, ist: [cloud] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Regelmäßigen Export oder eigene Sicherung vereinbaren und einmal testen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 21
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31

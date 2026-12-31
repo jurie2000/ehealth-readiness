@@ -1,0 +1,55 @@
+id: epa-emp
+titel: "ePA und elektronischer Medikationsplan"
+version: 0.1.0
+beschreibung: "Prüft Technik, Abläufe und Aufklärung für die ePA und den elektronischen Medikationsplan, der ab Januar 2027 schrittweise startet."
+profil:
+  - id: einrichtung
+    frage: "Einrichtung"
+    typ: auswahl
+    optionen:
+      - { wert: "praxis", text: "Arztpraxis" }
+      - { wert: "mvz", text: "MVZ" }
+      - { wert: "klinik", text: "Klinik" }
+      - { wert: "apotheke", text: "Apotheke" }
+      - { wert: "andere", text: "Andere Einrichtung" }
+  - id: standorte
+    frage: "Standorte"
+    typ: zahl
+  - id: ti_zugang
+    frage: "Heutiger TI-Zugang"
+    typ: auswahl
+    optionen:
+      - { wert: "kon", text: "Konnektor in der Einrichtung" }
+      - { wert: "kon_gehostet", text: "Konnektor im Rechenzentrum" }
+      - { wert: "gateway", text: "TI-Gateway" }
+      - { wert: "keiner", text: "Noch kein TI-Zugang" }
+  - id: pvs_name
+    frage: "PVS, KIS oder AVS mit Version"
+    typ: text
+  - id: medikation
+    frage: "Verordnet oder ändert die Einrichtung Medikamente, oder gibt sie welche ab?"
+    typ: auswahl
+    optionen:
+      - { wert: "ja", text: "Ja" }
+      - { wert: "nein", text: "Nein" }
+  - id: sensibel
+    frage: "Behandelt ihr psychische Erkrankungen, sexuell übertragbare Infektionen oder Schwangerschaftsabbrüche?"
+    typ: auswahl
+    optionen:
+      - { wert: "ja", text: "Ja" }
+      - { wert: "nein", text: "Nein" }
+  - id: psycho
+    frage: "Arbeiten Psychotherapeuten mit?"
+    typ: auswahl
+    optionen:
+      - { wert: "ja", text: "Ja" }
+      - { wert: "nein", text: "Nein" }
+bereiche:
+  - { id: technik, titel: "Technik und Software", kurz: Technik }
+  - { id: sicherheit, titel: "Zugriff und Aufklärung", kurz: Sicherheit }
+  - { id: prozesse, titel: "Abläufe im Team", kurz: Prozesse }
+  - {
+      id: organisation,
+      titel: "Organisation und Abrechnung",
+      kurz: Organisation,
+    }

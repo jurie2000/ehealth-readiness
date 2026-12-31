@@ -1,0 +1,136 @@
+- id: T1
+  frage: "Läuft der TI-Zugang stabil mit aktuellem Konnektor oder TI-Gateway?"
+  hilfe: "Ohne funktionierende Anbindung gibt es weder ePA noch Medikationsplan."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Stabil und aktuell"
+    nein: "Nein"
+    teilweise: "Läuft mit Störungen"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Konnektor oder TI-Gateway aktualisieren und wiederkehrende Störungen beheben lassen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zur elektronischen Patientenakte",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte",
+      }
+    - {
+        typ: web,
+        titel: "KBV zum elektronischen Medikationsplan",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte/elektronischer-medikationsplan",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T2
+  frage: "Ist das ePA-Modul der Software installiert und KOB-zertifiziert?"
+  hilfe: "Nachweis sind die Positivliste und die Versionsangabe im Programm."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Installiert und zertifiziert"
+    nein: "Nein oder unbekannt"
+    teilweise: "Zugesagt, aber nicht installiert"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Beim Hersteller Termin und Zertifikat anfordern und das Update einspielen."
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 45
+  quellen:
+    - {
+        typ: web,
+        titel: "Positivliste der Konformitätsbewertung (KOB)",
+        url: "https://www.ina.gematik.de/kompetenzzentrum/wirkungsfelder-im-ueberblick/konformitaetsbewertung/positivliste-kob",
+      }
+    - {
+        typ: web,
+        titel: "KBV zur elektronischen Patientenakte",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T3
+  frage: "Ist das Modul für den digitalen Medikationsprozess geliefert und zertifiziert?"
+  hilfe: "Es ist ein eigenes Modul. Die Umstellung beginnt ab Januar 2027 schrittweise."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Installiert und zertifiziert"
+    nein: "Kein Termin"
+    teilweise: "Termin zugesagt"
+  sichtbar_wenn: { profil: medikation, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Liefertermin, Zertifikat und Schulung beim Hersteller anfragen."
+    verantwortlich: pvs_hersteller
+    vorlauf_tage: 60
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-PraxisInfo zum elektronischen Medikationsplan",
+        url: "https://kbv.de/documents/infothek/publikationen/praxisinfo/praxisinfo-emp.pdf",
+      }
+    - {
+        typ: web,
+        titel: "Positivliste der Konformitätsbewertung (KOB)",
+        url: "https://www.ina.gematik.de/kompetenzzentrum/wirkungsfelder-im-ueberblick/konformitaetsbewertung/positivliste-kob",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T4
+  frage: "Werden Software-Updates mit jedem Quartal zeitnah eingespielt?"
+  hilfe: "Änderungen an den Aktensystemen erfordern teils Anpassungen in der Software."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Immer"
+    nein: "Nein"
+    teilweise: "Manchmal verspätet"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Festen Termin je Quartal vereinbaren und danach Zugriff auf die ePA testen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV: Weiterentwicklung der ePA erfordert PVS-Anpassung",
+        url: "https://www.kbv.de/praxis/tools-und-services/praxisnachrichten/2026/06-25/weiterentwicklung-der-epa-erfordert-anpassung-des-pvs",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T5
+  frage: "Sind Befunde, Laborwerte und Arztbriefe als Dateien verfügbar, die sich einstellen lassen?"
+  hilfe: "Eingestellt wird, was elektronisch vorliegt und selbst erhoben wurde."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Ja, direkt aus der Software"
+    nein: "Nein"
+    teilweise: "Nur mit Zwischenschritten"
+  sichtbar_wenn: { profil: einrichtung, ist: [praxis, mvz, klinik] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Erstellung und Ablage so einrichten, dass Dokumente direkt aus der Software eingestellt werden."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zur elektronischen Patientenakte",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte",
+      }
+  geprueft_am: 2026-12-31

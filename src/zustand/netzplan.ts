@@ -157,6 +157,8 @@ function werteAus(t: Topologie): Profilwerte {
       ...(typen.has("leser") ? ["usb"] : []),
     ],
     hausbesuche: typen.has("mobil") || typen.has("mkt") ? "ja" : undefined,
+    mobil: typen.has("mobil") || typen.has("tab") ? "ja" : undefined,
+    cloud: betrieb(t) === "cloud" ? "ja" : undefined,
     anwendungen: [...new Set([...typen].flatMap((x) => ANWENDUNG[x] ?? []))],
   };
   return Object.fromEntries(
@@ -207,7 +209,9 @@ export function belegeVor(
   for (const f of felder) {
     const erlaubt = (w: string) =>
       !("optionen" in f) || f.optionen.some((o) => o.wert === w);
-    const plan = werte[f.id];
+    let plan = werte[f.id];
+    // Nur das Modul ISiK unterscheidet Reha-Kliniken von Krankenhäusern
+    if (plan === "reha" && !erlaubt(plan)) plan = "klinik";
     const wert = Array.isArray(plan) ? plan.filter(erlaubt) : plan;
     if (!wert?.length || (typeof wert === "string" && !erlaubt(wert))) continue;
     const alt = profil[f.id];

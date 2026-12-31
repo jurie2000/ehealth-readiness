@@ -2,11 +2,19 @@
 
 Prüft vor Projektstart, ob eine Praxis, ein MVZ oder eine Klinik für einen IT-Umstieg bereit ist, und macht aus jeder Lücke eine Maßnahme mit Verantwortlichen und spätestem Beginn.
 
-Drei Module gibt es bisher, alle mit Fragen aus Technik, Sicherheit, Prozessen und Organisation:
+Sieben Module gibt es, alle mit Fragen aus vier Bereichen:
 
-- **Umstieg auf das TI-Gateway** (34 Fragen)
-- **Umstieg auf TI 2.0 mit PoPP und VSDM 2.0** (30 Fragen). VSDM 2.0 wird seit September 2026 pilotiert, ein Termin für den bundesweiten Umstieg steht noch nicht fest.
-- **FHIR-Schnittstellen und ISiK Stufe 5** (35 Fragen). Für Krankenhäuser, verbindlich ab dem 31.05.2027.
+| Modul                                    | Fragen |
+| ---------------------------------------- | -----: |
+| Umstieg auf das TI-Gateway               |     34 |
+| Umstieg auf TI 2.0 mit PoPP und VSDM 2.0 |     30 |
+| FHIR-Schnittstellen und ISiK Stufe 5     |     35 |
+| IT-Sicherheit mit NIS-2 und § 390 SGB V  |     30 |
+| KI und RAG im Gesundheitswesen           |     28 |
+| ePA und elektronischer Medikationsplan   |     22 |
+| PVS-Wechsel und Cloud-PVS                |     26 |
+
+VSDM 2.0 wird seit September 2026 pilotiert, ein Termin für den bundesweiten Umstieg steht noch nicht fest. ISiK Stufe 5 ist für Krankenhausinformationssysteme ab dem 31.05.2027 verbindlich. Schweregrade und Vorläufe sind Einschätzungen und ersetzen keine fachliche oder rechtliche Prüfung.
 
 **Direkt ausprobieren:** <https://jurie2000.github.io/ehealth-readiness/>
 

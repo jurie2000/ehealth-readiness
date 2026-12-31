@@ -1,0 +1,48 @@
+id: ki-rag
+titel: "KI und RAG im Gesundheitswesen"
+version: 0.1.0
+beschreibung: "Prüft Zweck, Recht, Datenschutz und Qualität, bevor ein KI-Assistent oder eine Suche in eigenen Dokumenten startet."
+profil:
+  - id: einrichtung
+    frage: "Einrichtung"
+    typ: auswahl
+    optionen:
+      - { wert: "praxis", text: "Arztpraxis" }
+      - { wert: "mvz", text: "MVZ" }
+      - { wert: "klinik", text: "Klinik" }
+      - { wert: "apotheke", text: "Apotheke" }
+      - { wert: "andere", text: "Andere Einrichtung" }
+  - id: nutzung
+    frage: "Wofür wird die KI genutzt?"
+    typ: mehrfach
+    optionen:
+      - { wert: "verwaltung", text: "Verwaltung und Wissenssuche" }
+      - { wert: "doku", text: "Dokumentation und Arztbriefe" }
+      - { wert: "klinisch", text: "Unterstützung bei Diagnose oder Therapie" }
+      - {
+          wert: "patienten",
+          text: "Direkter Kontakt mit Patienten, etwa Chat oder Telefon",
+        }
+  - id: ki_betrieb
+    frage: "Betrieb der KI"
+    typ: auswahl
+    optionen:
+      - { wert: "lokal", text: "Auf eigenen Servern" }
+      - { wert: "cloud", text: "Bei einem Cloud-Anbieter" }
+  - id: rag
+    frage: "Durchsucht die KI eigene Dokumente (RAG)?"
+    typ: auswahl
+    optionen:
+      - { wert: "ja", text: "Ja" }
+      - { wert: "nein", text: "Nein" }
+  - id: patientendaten
+    frage: "Verarbeitet die KI Patientendaten?"
+    typ: auswahl
+    optionen:
+      - { wert: "ja", text: "Ja" }
+      - { wert: "nein", text: "Nein" }
+bereiche:
+  - { id: technik, titel: "Daten und Technik", kurz: Technik }
+  - { id: sicherheit, titel: "Datenschutz und Zugriff", kurz: Sicherheit }
+  - { id: prozesse, titel: "Qualität und Alltag", kurz: Prozesse }
+  - { id: organisation, titel: "Recht und Verantwortung", kurz: Organisation }

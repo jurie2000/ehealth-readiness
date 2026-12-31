@@ -1,0 +1,209 @@
+- id: P1
+  frage: "Ist festgelegt, wer wann Befunde, Laborwerte und Arztbriefe einstellt?"
+  hilfe: "Ohne feste Zuständigkeit bleibt die Befüllung liegen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Festgelegt, mit Vertretung"
+    nein: "Nicht festgelegt"
+    teilweise: "Nur grob geregelt"
+  sichtbar_wenn: { profil: einrichtung, ist: [praxis, mvz, klinik] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Aufgabe, Vertretung und Zeitpunkt im Ablauf festlegen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zur elektronischen Patientenakte",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P2
+  frage: "Ist geklärt, wie ein bisheriger Medikationsplan in den elektronischen überführt wird?"
+  hilfe: "Er lässt sich teilweise automatisch übernehmen, auch per Barcode. Ein Plan auf der Gesundheitskarte wird beim Anlegen gelöscht."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Getestet"
+    nein: "Nein"
+    teilweise: "Beschrieben, nicht getestet"
+  sichtbar_wenn: { profil: medikation, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Ablauf zur Übernahme testen und den alten Plan als überführt kennzeichnen."
+    verantwortlich: kunde
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-PraxisInfo zum elektronischen Medikationsplan",
+        url: "https://kbv.de/documents/infothek/publikationen/praxisinfo/praxisinfo-emp.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P3
+  frage: "Ist festgelegt, wer in der Praxis den Plan anlegt und pflegt?"
+  hilfe: "Anlegen soll ihn in der Regel die koordinierende Hausarztpraxis. Ändern müssen auch Mitbehandelnde, wenn sie die Medikation ändern."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Festgelegt"
+    nein: "Nicht festgelegt"
+    teilweise: "Nur für neue Pläne"
+  sichtbar_wenn: { profil: medikation, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Zuständigkeit je Fall festlegen und Änderungen nach jeder Verordnung einplanen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum elektronischen Medikationsplan",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte/elektronischer-medikationsplan",
+      }
+    - {
+        typ: web,
+        titel: "KBV-PraxisInfo zum elektronischen Medikationsplan",
+        url: "https://kbv.de/documents/infothek/publikationen/praxisinfo/praxisinfo-emp.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P4
+  frage: "Ist geregelt, wie Verknüpfungen mit der Medikationsliste behandelt werden?"
+  hilfe: "Die KBV rät, die Verknüpfung möglichst nicht zu nutzen, weil die Dosis falsch bleiben kann."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Geregelt"
+    nein: "Nicht geregelt"
+    teilweise: "Nur Einzelne wissen es"
+  sichtbar_wenn: { profil: medikation, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Verknüpfung vermeiden oder jede automatische Änderung prüfen."
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum elektronischen Medikationsplan",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte/elektronischer-medikationsplan",
+      }
+    - {
+        typ: web,
+        titel: "KBV-PraxisInfo zum elektronischen Medikationsplan",
+        url: "https://kbv.de/documents/infothek/publikationen/praxisinfo/praxisinfo-emp.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P5
+  frage: "Startet ihr mit wenigen Patienten und einfachen Plänen?"
+  hilfe: "So zeigen sich Probleme früh, bevor alle Pläne umgestellt sind."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Pilot geplant"
+    nein: "Alles auf einmal"
+    teilweise: "Ohne feste Gruppe"
+  sichtbar_wenn: { profil: medikation, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Pilotgruppe auswählen und nach vier Wochen auswerten."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum elektronischen Medikationsplan",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte/elektronischer-medikationsplan",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P6
+  frage: "Stimmt ihr euch mit Apotheken und mitbehandelnden Praxen ab?"
+  hilfe: "Apotheken ändern den Plan bei Abgaben mit."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Abgestimmt"
+    nein: "Nein"
+    teilweise: "Nur informell"
+  sichtbar_wenn: { profil: medikation, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Ansprechpartner sammeln und den Umgang mit Änderungen vereinbaren."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum elektronischen Medikationsplan",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte/elektronischer-medikationsplan",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P7
+  frage: "Erhalten Patienten nach jeder Änderung einen Ausdruck?"
+  hilfe: "Der Ausdruck ähnelt dem bisherigen Plan. Hinweise für Mitbehandelnde stehen nicht darauf."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Immer"
+    nein: "Nein"
+    teilweise: "Nur auf Nachfrage"
+  sichtbar_wenn: { profil: medikation, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Ausdruck als festen Schritt am Empfang oder im Sprechzimmer einplanen."
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-PraxisInfo zum elektronischen Medikationsplan",
+        url: "https://kbv.de/documents/infothek/publikationen/praxisinfo/praxisinfo-emp.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P8
+  frage: "Gibt es ein Ersatzverfahren, wenn ePA oder TI ausfallen?"
+  hilfe: "Befunde gehen weiter direkt an Kollegen, etwa per KIM."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Beschrieben und bekannt"
+    nein: "Keines"
+    teilweise: "Nur mündlich"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Ersatzablauf beschreiben, inklusive Papierplan und Nachtragen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zur elektronischen Patientenakte",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31

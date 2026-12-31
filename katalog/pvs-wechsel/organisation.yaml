@@ -1,0 +1,117 @@
+- id: O1
+  frage: "Sind Kündigungsfristen für PVS, TI-Verträge und IT-Dienstleister geprüft?"
+  hilfe: "Sie bestimmen, wann der Wechsel frühestens wirken kann."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Alle geprüft"
+    nein: "Nicht geprüft"
+    teilweise: "Ein Teil"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Verträge prüfen und Kündigungen fristgerecht vorbereiten."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum PVS-Wechsel",
+        url: "https://www.kbv.de/praxis/digitalisierung/praxisverwaltungssystem/pvs-wechsel",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O2
+  frage: "Ist vertraglich geregelt, dass ihr eure Daten bei Kündigung vollständig erhaltet?"
+  hilfe: "Format, Frist und Kosten sollten im neuen Vertrag stehen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Format, Frist und Kosten"
+    nein: "Nein"
+    teilweise: "Nur teilweise"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Ausstiegsklausel mit Format, Frist und Kosten ergänzen."
+    verantwortlich: kunde
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Rahmenvereinbarung mit PVS-Anbietern",
+        url: "https://www.kbv.de/infothek/ita/rahmenvereinbarung-pvs-anbieter",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: O3
+  frage: "Sind Verfügbarkeit, Reaktionszeiten und Preisänderungen im Vertrag geregelt?"
+  hilfe: "Die KBV-Rahmenvereinbarung sieht eine Leistungsvereinbarung vor, ohne feste Lösungszeiten."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Geregelt"
+    nein: "Nein"
+    teilweise: "Nur teilweise"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Verfügbarkeit, Supportzeiten und Preisregeln schriftlich festhalten."
+    verantwortlich: kunde
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Rahmenvereinbarung mit PVS-Anbietern",
+        url: "https://www.kbv.de/infothek/ita/rahmenvereinbarung-pvs-anbieter",
+      }
+  geprueft_am: 2026-12-31
+
+- id: O4
+  frage: "Ist ein Budget für Umzug, Schulung und Doppelbetrieb freigegeben?"
+  hilfe: "Es fallen oft Kosten für beide Systeme gleichzeitig an."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Freigegeben"
+    nein: "Nein"
+    teilweise: "Geschätzt"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Aufwand schätzen und freigeben lassen."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: O5
+  frage: "Liegt der Termin außerhalb von Abrechnungsabgabe und Urlaubszeiten?"
+  hilfe: "Ein Wechsel ist jederzeit möglich, ruhige Wochen sind aber einfacher."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Ja"
+    nein: "Nein"
+    teilweise: "Teilweise"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Termin mit dem Team festlegen und Puffer einplanen."
+    verantwortlich: consultant
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum PVS-Wechsel",
+        url: "https://www.kbv.de/praxis/digitalisierung/praxisverwaltungssystem/pvs-wechsel",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31

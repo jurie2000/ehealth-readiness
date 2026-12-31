@@ -1,0 +1,140 @@
+- id: T1
+  frage: "Ist festgelegt, aus welchen Dokumenten die KI antworten darf?"
+  hilfe: "Nur geprüfte Quellen mit verantwortlicher Person. Unbekannte Quellen und offene Websuche gehören nicht dazu."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Freigegeben, mit Verantwortlichen"
+    nein: "Nicht festgelegt"
+    teilweise: "Festgelegt, aber ohne Verantwortliche"
+  sichtbar_wenn: { profil: rag, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: rot, tor: projektstart }
+  massnahme:
+    text: "Quellen auflisten, freigeben und je Quelle eine verantwortliche Person benennen."
+    verantwortlich: kunde
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe zu KI-Systemen mit RAG",
+        url: "https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/publikationen/DSK/orientierungshilfen/2025-DSK-OH_RAG.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T2
+  frage: "Werden veraltete Dokumente erkannt und ersetzt?"
+  hilfe: "Eine alte Leitlinie im Bestand führt zu falschen Antworten, die richtig klingen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Regelmäßig geprüft"
+    nein: "Nein"
+    teilweise: "Nur bei Gelegenheit"
+  sichtbar_wenn: { profil: rag, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Gültigkeit je Dokument erfassen und einen festen Rhythmus für die Prüfung vereinbaren."
+    verantwortlich: kunde
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe zu KI-Systemen mit RAG",
+        url: "https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/publikationen/DSK/orientierungshilfen/2025-DSK-OH_RAG.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T3
+  frage: "Zeigt jede Antwort die genutzten Quellen mit Fundstelle?"
+  hilfe: "Nur so kann eine Fachkraft die Antwort schnell prüfen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Mit Fundstelle"
+    nein: "Keine Quellen"
+    teilweise: "Nur mit Dokumentname"
+  sichtbar_wenn: { profil: rag, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Quellenangabe mit Link zur Fundstelle in der Oberfläche einschalten."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe zu KI-Systemen mit RAG",
+        url: "https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/publikationen/DSK/orientierungshilfen/2025-DSK-OH_RAG.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: T4
+  frage: "Passt die Aufbereitung zu deutschen Fachtexten, Tabellen und Scans?"
+  hilfe: "Schlecht gelesene Tabellen und Scans fallen erst bei falschen Antworten auf."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Mit Stichprobe geprüft"
+    nein: "Nicht geprüft"
+    teilweise: "Nur einfache Dokumente geprüft"
+  sichtbar_wenn: { profil: rag, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Stichprobe schwieriger Dokumente prüfen und Texterkennung, Aufteilung und Suchmodell anpassen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "DSK-Orientierungshilfe zu KI-Systemen mit RAG",
+        url: "https://www.datenschutz-berlin.de/fileadmin/user_upload/pdf/publikationen/DSK/orientierungshilfen/2025-DSK-OH_RAG.pdf",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: T5
+  frage: "Ist die KI an PVS, KIS oder Wissensquellen über eine gesicherte Schnittstelle angebunden?"
+  hilfe: "Kopieren und Einfügen zwischen Programmen führt zu Verwechslungen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Gesichert angebunden"
+    nein: "Nur Kopieren und Einfügen"
+    teilweise: "Geplant, bisher manuell"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Schnittstelle, Anmeldung und Datenumfang mit dem Hersteller festlegen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 45
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: T6
+  frage: "Bleibt die Arbeit möglich, wenn die KI ausfällt oder abgeschaltet wird?"
+  hilfe: "Das betrifft auch eine Preisänderung oder das Ende eines Modells beim Anbieter."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Ersatzablauf ist beschrieben"
+    nein: "Nicht geklärt"
+    teilweise: "Nur mündlich geklärt"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Ersatzablauf beschreiben und Wechsel von Modell oder Anbieter im Vertrag regeln."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31

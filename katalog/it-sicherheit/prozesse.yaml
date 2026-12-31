@@ -1,0 +1,156 @@
+- id: P1
+  frage: "Werden Patientendaten regelmäßig gesichert, mit einer Kopie getrennt vom Netz?"
+  hilfe: "Eine Kopie, die ständig verbunden ist, wird bei einem Angriff mitverschlüsselt."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Regelmäßig, mit getrennter Kopie"
+    nein: "Nicht regelmäßig"
+    teilweise: "Regelmäßig, aber ohne getrennte Kopie"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Datensicherung täglich einrichten und eine Kopie offline oder unveränderbar aufbewahren."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+    - {
+        typ: web,
+        titel: "§ 30 BSIG",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/__30.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P2
+  frage: "Wurde die Datensicherung in den letzten zwölf Monaten erfolgreich zurückgespielt?"
+  hilfe: "Die Richtlinie verlangt Tests. Der Zeitraum ist eine Empfehlung."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Ja, dokumentiert"
+    nein: "Noch nie"
+    teilweise: "Vor mehr als zwölf Monaten"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Rücksicherung auf einem Testsystem durchführen, Dauer messen und dokumentieren."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV-Richtlinie zur IT-Sicherheit nach § 390 SGB V",
+        url: "https://kbv.de/media/sp/IT-Sicherheitsrichtlinie_390_KBV.pdf",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: P3
+  frage: "Gibt es einen Notfallplan für den Ausfall der IT?"
+  hilfe: "Er liegt auf Papier vor und nennt Telefonnummern, Reihenfolge und Ersatzabläufe."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Vorhanden und geübt"
+    nein: "Nicht vorhanden"
+    teilweise: "Vorhanden, aber nicht geübt"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Notfallplan schreiben, ausdrucken und einmal im Jahr üben."
+    verantwortlich: kunde
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 30 BSIG",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/__30.html",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P4
+  frage: "Kann ein Sicherheitsvorfall binnen 24 Stunden an das BSI gemeldet werden?"
+  hilfe: "Danach folgen eine Bewertung binnen 72 Stunden und ein Abschlussbericht nach einem Monat."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Meldeweg steht und ist geübt"
+    nein: "Kein Meldeweg"
+    teilweise: "Meldeweg steht, aber nicht geübt"
+  sichtbar_wenn: { profil: beschaeftigte, ist: [ab50] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Meldeweg mit Zuständigkeit und Vertretung festlegen, Zugang zum BSI-Portal prüfen und den Ablauf üben."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "BSIG, Volltext mit §§ 28, 32 und 33",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/BJNR12D0B0025.html",
+      }
+    - {
+        typ: web,
+        titel: "KBV-Praxisinfo zu NIS-2",
+        url: "https://www.kbv.de/documents/infothek/publikationen/praxisinfo/praxisinfo-it-sicherheit-nis-2.pdf",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P5
+  frage: "Ist klar, wer eine Datenpanne prüft und der Datenschutzbehörde meldet?"
+  hilfe: "Die Datenschutz-Grundverordnung sieht dafür in der Regel 72 Stunden vor. Diese Meldung ist getrennt von der an das BSI."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Geregelt, mit Vertretung"
+    nein: "Nicht geregelt"
+    teilweise: "Geregelt, ohne Vertretung"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Zuständige Person, Vertretung und Kontakt der Aufsichtsbehörde festhalten."
+    verantwortlich: kunde
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "Art. 33 DSGVO",
+        url: "https://dsgvo-gesetz.de/art-33-dsgvo/",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P6
+  frage: "Werden Verantwortliche, Rückfallzeit und Dienstleister im Notfallplan genannt?"
+  hilfe: "Die Rückfallzeit sagt, wie lange die Einrichtung ohne ein System arbeiten kann."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Vollständig"
+    nein: "Nein"
+    teilweise: "Nur teilweise"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Für PVS oder KIS, Telefon und TI je eine tragbare Ausfallzeit festlegen und mit den Dienstleistern abgleichen."
+    verantwortlich: consultant
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "§ 30 BSIG",
+        url: "https://www.gesetze-im-internet.de/bsig_2025/__30.html",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31

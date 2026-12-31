@@ -1,0 +1,124 @@
+- id: S1
+  frage: "Ist geregelt, wie Patienten über das Einstellen von Daten und ihr Widerspruchsrecht informiert werden?"
+  hilfe: "Information reicht mündlich oder per Aushang. Ein Widerspruch wird in der Dokumentation festgehalten."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Aushang und Dokumentation"
+    nein: "Nicht geregelt"
+    teilweise: "Nur eines davon"
+  sichtbar_wenn: { profil: einrichtung, ist: [praxis, mvz, klinik] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Aushang und Gesprächshinweis formulieren und die Dokumentation des Widerspruchs festlegen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zur elektronischen Patientenakte",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S2
+  frage: "Gibt es bei hochsensiblen Daten einen gesonderten Hinweis auf den Widerspruch?"
+  hilfe: "Bei genetischen Untersuchungen braucht es außerdem eine ausdrückliche Einwilligung."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Geregelt und bekannt"
+    nein: "Nicht geregelt"
+    teilweise: "Geregelt, nicht allen bekannt"
+  sichtbar_wenn: { profil: sensibel, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Ablauf für sensible Befunde festlegen und das Team dazu einweisen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zur elektronischen Patientenakte",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S3
+  frage: "Weiß das Team, was nicht in die ePA gehört?"
+  hilfe: "Dazu zählen Verdachtsdiagnosen, vorläufige Diagnosen und persönliche Notizen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Ja, schriftlich"
+    nein: "Nein"
+    teilweise: "Nur ungefähr"
+  sichtbar_wenn: { profil: einrichtung, ist: [praxis, mvz, klinik] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Liste mit Beispielen erstellen und in der Teambesprechung durchgehen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zur elektronischen Patientenakte",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte",
+      }
+  geprueft_am: 2026-12-31
+
+- id: S4
+  frage: "Wird nur bei konkretem Anlass in die ePA geschaut, mit eigenen Benutzerkonten?"
+  hilfe: "Nach dem Stecken der Gesundheitskarte besteht 90 Tage Zugriff."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Geregelt, eigene Konten"
+    nein: "Keine Regel"
+    teilweise: "Regel ohne eigene Konten"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Regel für den Zugriff festlegen und gemeinsame Konten abschalten."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zur elektronischen Patientenakte",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte",
+      }
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
+
+- id: S5
+  frage: "Wissen Psychotherapeuten und Praxisteam, wer den Medikationsplan nur lesen darf?"
+  hilfe: "Pflegen dürfen Ärzte und Apotheker. Psychotherapeuten und Fachpersonal lesen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Rollen eingestellt"
+    nein: "Nein"
+    teilweise: "Bekannt, aber nicht eingestellt"
+  sichtbar_wenn: { profil: psycho, ist: ["ja"] }
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: gelb, tor: go_live }
+  massnahme:
+    text: "Rollen in der Software passend einstellen und das Team informieren."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 7
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum elektronischen Medikationsplan",
+        url: "https://www.kbv.de/praxis/digitalisierung/anwendungen/elektronische-patientenakte/elektronischer-medikationsplan",
+      }
+  geprueft_am: 2026-12-31

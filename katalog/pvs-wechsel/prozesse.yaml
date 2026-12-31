@@ -1,0 +1,163 @@
+- id: P1
+  frage: "Gibt es einen Verantwortlichen und eine Kriterienliste aus dem ganzen Team?"
+  hilfe: "Was heute gut läuft und was stört, sollte aufgeschrieben sein."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Liste und Verantwortlicher"
+    nein: "Nein"
+    teilweise: "Nur eines davon"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: gelb, tor: projektstart }
+  massnahme:
+    text: "Mit dem Team Anforderungen sammeln und gewichten."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum PVS-Wechsel",
+        url: "https://www.kbv.de/praxis/digitalisierung/praxisverwaltungssystem/pvs-wechsel",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P2
+  frage: "Habt ihr zwei oder drei Angebote mit Kosten für Umzug, Betrieb und Ausstieg verglichen?"
+  hilfe: "Auch Kosten für TI, Datenübernahme und Schnittstellen gehören dazu."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Verglichen"
+    nein: "Keines"
+    teilweise: "Nur ein Angebot"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: projektstart }
+    - { antwort: nein, status: gelb, tor: projektstart }
+  massnahme:
+    text: "Schriftliche Angebote einholen und mit Demoversion testen."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum PVS-Wechsel",
+        url: "https://www.kbv.de/praxis/digitalisierung/praxisverwaltungssystem/pvs-wechsel",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P3
+  frage: "Gibt es einen Plan für den Umstellungstag mit Sicherung und Rückfallweg?"
+  hilfe: "Vorher gehört eine aktuelle Sicherung dazu, und alle Passwörter sollten bereitliegen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Vollständig"
+    nein: "Kein Plan"
+    teilweise: "Ohne Rückfallweg"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Ablauf mit Zuständigkeiten, Sicherung und Abbruchkriterium aufschreiben."
+    verantwortlich: consultant
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum PVS-Wechsel",
+        url: "https://www.kbv.de/praxis/digitalisierung/praxisverwaltungssystem/pvs-wechsel",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P4
+  frage: "Ist eine Abnahme mit Testfällen geplant, etwa Abrechnung und Beispielpatienten?"
+  hilfe: "Ohne Testfälle fallen Fehler erst im Betrieb auf."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Geplant"
+    nein: "Nein"
+    teilweise: "Nur grob"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Testfälle schreiben, Abnahmeprotokoll anlegen und unterschreiben."
+    verantwortlich: kunde
+    vorlauf_tage: 21
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum PVS-Wechsel",
+        url: "https://www.kbv.de/praxis/digitalisierung/praxisverwaltungssystem/pvs-wechsel",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P5
+  frage: "Werden SMC-B, eHBA und KIM im neuen System neu eingerichtet?"
+  hilfe: "Die Zuordnung der TI-Komponenten muss nach dem Wechsel stimmen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Vorbereitet"
+    nein: "Nicht geplant"
+    teilweise: "Zugesagt"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Zuordnung vor dem Umstellungstag vorbereiten und danach testen."
+    verantwortlich: it_dienstleister
+    vorlauf_tage: 14
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum PVS-Wechsel",
+        url: "https://www.kbv.de/praxis/digitalisierung/praxisverwaltungssystem/pvs-wechsel",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P6
+  frage: "Ist eine Schulung vor dem Start und Unterstützung in den ersten Wochen gebucht?"
+  hilfe: "Danach kommen erfahrungsgemäß viele Fragen."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Beides"
+    nein: "Keines"
+    teilweise: "Nur Schulung"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Schulungstermine und Ansprechpartner für die Anfangszeit vereinbaren."
+    verantwortlich: kunde
+    vorlauf_tage: 30
+  quellen:
+    - {
+        typ: web,
+        titel: "KBV zum PVS-Wechsel",
+        url: "https://www.kbv.de/praxis/digitalisierung/praxisverwaltungssystem/pvs-wechsel",
+      }
+  geprueft_am: 2026-12-31
+
+- id: P7
+  frage: "Ist geklärt, wie ihr bei einem Ausfall des neuen Systems weiterarbeitet?"
+  hilfe: "Dazu gehören Terminliste, Medikationsplan und Kontaktdaten."
+  antworten: [ja, teilweise, nein, weiss_nicht]
+  antwort_texte:
+    ja: "Beschrieben und bekannt"
+    nein: "Nein"
+    teilweise: "Nur grob"
+  bewertung:
+    - { antwort: ja, status: gruen }
+    - { antwort: teilweise, status: gelb, tor: go_live }
+    - { antwort: nein, status: rot, tor: go_live }
+  massnahme:
+    text: "Ersatzablauf beschreiben und am Empfang hinterlegen."
+    verantwortlich: kunde
+    vorlauf_tage: 14
+  quellen:
+    - { typ: best_practice }
+  geprueft_am: 2026-12-31
